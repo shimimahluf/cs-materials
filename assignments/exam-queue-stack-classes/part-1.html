@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול למבחן, חלק 1: תור</title>
+<link rel="stylesheet" href="../assets/assignment.css">
+</head>
+<body data-part="1">
+<script type="application/json" id="series">{"id": "exam-queue-stack-classes", "title": "תרגול למבחן: תור, מחסנית ומחלקות", "parts": [{"title": "תור", "href": "part-1.html"}, {"title": "מחסנית", "href": "part-2.html"}, {"title": "מחלקות ועצמים", "href": "part-3.html"}]}</script>
+
+<header class="top">
+  <div class="top-inner">
+    <nav class="crumbs" aria-label="ניווט"></nav>
+    <h1>תרגול למבחן, חלק 1: תור</h1>
+    <p class="lead">שאלות בסגנון הבגרות על תור: מעקב אחר פעולה, "מה מבצעת הפעולה", כתיבת פעולות חיצוניות, תור של עצמים ותור של תורים, וסיבוכיות זמן ריצה. בכל שאלה יש רמזים, ובשאלות המעקב יש בדיקה בדף.</p>
+    <ul class="facts"><li><b>שאלות:</b> 7 (2 מעקב, 5 כתיבת קוד)</li><li><b>בוחרים:</b> כמה שרוצים, בכל סדר</li><li><b>שפה:</b> <bdi dir="ltr">C#</bdi>, המחלקה Queue&lt;T&gt;</li></ul>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<div class="exam-note">
+  <h3>איך משתמשים בדף</h3>
+  <ul>
+    <li>כל שאלה בנויה כמו שאלה בבחינת הבגרות (899271). <b>בחרו את השאלות שאתם רוצים</b>, בכל סדר. אין חובה לעשות את כולן.</li>
+    <li>רוצים לדמות מבחן? בחרו שאלה אחת מכל חלק (<a href="part-2.html">מחסנית</a>, <a href="part-3.html">מחלקות</a>) ועוד שאלה מהדף הזה, וענו ברצף, בלי רמזים.</li>
+    <li>כתבו את התשובות <b>במחברת</b>, כמו במבחן, ואחר כך הריצו ב-Visual Studio עם הדוגמה שבשאלה. בטבלאות המעקב ובשורות הפלט אפשר למלא בדף וללחוץ "בדיקה": כל תא נצבע בירוק או באדום.</li>
+    <li>הפתרונות המלאים אצל המורה.</li>
+    <li>הזמנים הם הערכה בלבד, לא מגבלה.</li>
+  </ul>
+</div>
+
+<section id="api">
+  <h2>הנחיות וממשק המחלקה Queue&lt;T&gt;</h2>
+  <ul>
+    <li>כל הפעולות נכתבות בשפת <bdi dir="ltr">C#</bdi>. מותר להשתמש רק בפעולות שבממשק שלמטה, בפעולה <code>Size</code>, ובתורים ומחסניות עזר, אלא אם כתוב אחרת בשאלה.</li>
+    <li>"התור צריך להישאר כמו בהתחלה" = אותם איברים, באותו סדר. "בלי מבנה עזר" = מותר להשתמש רק במשתנים פשוטים, ולסובב את התור עצמו.</li>
+    <li>בשאלות על סיבוכיות יש לבטא את הסיבוכיות כתלות בגודל הקלט <b>ולנמק</b>. בלי נימוק התשובה לא מלאה.</li>
+    <li>בדוגמאות, תור נכתב מהראש אל הסוף: <code>(head) 4, 7, 1 (tail)</code>. האיבר הבא שיוצא הוא 4.</li>
+  </ul>
+  <div class="tbl"><table class="map"><thead><tr><th>פעולה</th><th>תיאור</th><th>סיבוכיות</th></tr></thead><tbody>
+    <tr><td><code>Queue&lt;T&gt;()</code></td><td>פעולה בונה: יוצרת תור ריק</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>void Insert(T x)</code></td><td>מכניסה את x לסוף התור</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>T Remove()</code></td><td>מוציאה ומחזירה את האיבר שבראש התור. הנחה: התור אינו ריק</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>T Head()</code></td><td>מחזירה את האיבר שבראש התור בלי להוציא אותו. הנחה: התור אינו ריק</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>bool IsEmpty()</code></td><td>מחזירה true אם התור ריק, אחרת false</td><td><code>O(1)</code></td></tr>
+  </tbody></table></div>
+  <p><b>פעולה נתונה</b> (אין צורך לממש אותה): מחזירה את מספר האיברים בתור מכל סוג. בסיומה התור כמו בהתחלה. סיבוכיות <code>O(n)</code>.</p>
+  <div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">נתונה</span></div>
+<pre><code class="cs">public static int Size&lt;T&gt;(Queue&lt;T&gt; q)</code></pre></div>
+
+  <div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/tc2-summary.pdf" target="_blank" rel="noopener">תקציר: סיבוכיות (PDF)</a><a class="ref" href="../cafe-orders/part-1.html">המטלה "בית קפה" (תור ומחסנית)</a></div>
+</section>
+
+<section class="qpick" id="pick"><h2>בחרו שאלה</h2>
+<div class="qfilter" role="group" aria-label="סינון שאלות"><button type="button" data-f="all" aria-pressed="true">הכול</button><button type="button" data-f="trace" aria-pressed="false">מעקב</button><button type="button" data-f="write" aria-pressed="false">כתיבת קוד</button><button type="button" data-f="objects" aria-pressed="false">תור של עצמים</button><button type="button" data-f="bigo" aria-pressed="false">סיבוכיות</button></div>
+<div class="qgrid">
+<a class="qcard" href="#q1" data-tags="trace write bigo"><span class="qc-top"><span class="qc-n">שאלה 1</span></span><span class="qc-t">מעקב: הפעולה What</span><span class="qc-d">מעבר אחד על התור, מה הפעולה עושה, ומיון שמשתמש בה.</span><span class="qc-tags"><span class="chip trace">מעקב</span><span class="chip ">פעולת עזר</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q2" data-tags="trace bigo"><span class="qc-top"><span class="qc-n">שאלה 2</span></span><span class="qc-t">מעקב: הפעולה Secret</span><span class="qc-d">תור ומחסנית יחד: מעקב, דוגמה נגדית ותיקון באג.</span><span class="qc-tags"><span class="chip trace">מעקב</span><span class="chip ">תור ומחסנית</span><span class="chip ">דוגמה נגדית</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q3" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 3</span></span><span class="qc-t">רצפים בתור</span><span class="qc-d">דחיסה של רצפים, פריסה בלי מבנה עזר, והרצף הארוך ביותר.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">בלי מבנה עזר</span><span class="chip ">פעולת עזר</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q4" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 4</span></span><span class="qc-t">סיבובים של תור</span><span class="qc-d">סיבוב עד המינימום, ובדיקה אם התור הוא סיבוב של תור ממוין. בלי מבנה עזר.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">בלי מבנה עזר</span><span class="chip ">לשמור על התור</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q5" data-tags="write bigo objects"><span class="qc-top"><span class="qc-n">שאלה 5</span></span><span class="qc-t">חדר מיון</span><span class="qc-d">תור של מטופלים <bdi dir="ltr">Queue&lt;Patient&gt;</bdi>: הכנסה לפי דחיפות, סידור מחדש וספירה.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">תור של עצמים</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q6" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 6</span></span><span class="qc-t">תת-סדרה וקטע</span><span class="qc-d">שני תורים: תת-סדרה ב-<bdi dir="ltr">O(n + m)</bdi>, שוויון, וקטע רצוף עם חלון.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">שני תורים</span><span class="chip ">לשמור על התור</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#q7" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 7</span></span><span class="qc-t">תור של תורים</span><span class="qc-d">תור שאיבריו תורים <bdi dir="ltr">Queue&lt;Queue&lt;int&gt;&gt;</bdi>: הסכום הגדול ביותר, ומיזוג בתורנות (Round Robin).</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">תור של תורים</span><span class="chip bigo">סיבוכיות</span></span></a>
+</div></section>
+<section id="questions"><h2>השאלות</h2>
+<div class="stage" id="q1" data-stage="1" data-title="מעקב: What" data-min="40" data-points="25" data-done="סיימתי את שאלה 1">
+<div class="stage-head"><span class="badge">1</span><h3>מעקב וניתוח: הפעולה What</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מעקב · מה מבצעת הפעולה · שימוש בפעולה · סיבוכיות</span>
+<p>לפניכם הפעולה <code>What</code>, שמקבלת תור של מספרים שלמים, ובו לפחות שני איברים:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">What</span></div>
+<pre><code class="cs">public static int What(Queue&lt;int&gt; q)
+{
+    int n = Size(q);
+    int moves = 0;
+    int prev = q.Remove();
+    for (int i = 1; i &lt; n; i++)
+    {
+        int x = q.Remove();
+        if (x &lt; prev)
+        {
+            q.Insert(x);
+            moves++;
+        }
+        else
+        {
+            q.Insert(prev);
+            prev = x;
+        }
+    }
+    q.Insert(prev);
+    return moves;
+}</code></pre></div>
+
+<p class="sub">א. נתון התור <code>q</code> שלהלן:</p>
+
+<div class="stackline">q: (head) 6, 2, 9, 4, 9, 1, 7 (tail)</div>
+
+<p>עקבו אחר הזימון <code>What(q)</code> בעזרת טבלת המעקב. כל שורה היא סבב אחד של הלולאה. בעמודה "הוכנס לסוף התור" רשמו את האיבר שהוכנס לתור באותו סבב.</p>
+<div class="check" data-key="q1-trace" data-noshow><div class="tbl"><table class="trace"><thead><tr><th><code>i</code></th><th><code>x</code></th><th><code>prev</code> לפני הבדיקה</th><th><code>x &lt; prev</code></th><th>הוכנס לסוף התור</th><th><code>prev</code> בסוף הסבב</th><th><code>moves</code></th></tr></thead><tbody>
+<tr><td class="given">1</td><td class="given">2</td><td><input class="ans" data-answer="6"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="2"></td><td><input class="ans" data-answer="6"></td><td><input class="ans" data-answer="1"></td></tr>
+<tr><td class="given">2</td><td class="given">9</td><td><input class="ans" data-answer="6"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="6"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="1"></td></tr>
+<tr><td class="given">3</td><td class="given">4</td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="4"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="2"></td></tr>
+<tr><td class="given">4</td><td class="given">9</td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="2"></td></tr>
+<tr><td class="given">5</td><td class="given">1</td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="1"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="3"></td></tr>
+<tr><td class="given">6</td><td class="given">7</td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="7"></td><td><input class="ans" data-answer="9"></td><td><input class="ans" data-answer="4"></td></tr>
+</tbody></table></div>
+<p>הערך המוחזר, ותוכן <code>q</code> אחרי הזימון (מהראש אל הסוף):</p><ol class="out-lines"><li><span class="ln">return</span><input class="ans" data-answer="4"></li><li><span class="ln">q (head→)</span><input class="ans" data-answer="2, 6, 4, 9, 1, 7, 9"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>שימו לב ש-<code>prev</code> לא נכנס לתור בכל סבב: הוא "מוחזק בצד". כשהתנאי <code>true</code>, נכנס דווקא <code>x</code>, ו-<code>prev</code> ממשיך לסבב הבא. האיבר האחרון שמוחזק נכנס רק אחרי הלולאה.</p>
+</div></details>
+
+<p class="sub">ב. מה מבצעת הפעולה <code>What</code> באופן כללי? התייחסו לתוכן התור בסיום ולערך המוחזר. אין לתאר את הקוד שורה אחר שורה.</p>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static void SortQueue(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>הפעולה ממיינת את התור בסדר עולה (הקטן בראש). <b>חובה להשתמש בפעולה <code>What</code></b>, ואסור להשתמש במבנה עזר.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>before:  (head) 6, 2, 9, 4, 9, 1, 7 (tail)
+after:   (head) 1, 2, 4, 6, 7, 9, 9 (tail)</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>מתי אפשר להפסיק לזמן את <code>What</code>? חשבו מה מחזירה <code>What</code> על תור שכבר ממוין.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">public static void SortQueue(Queue&lt;int&gt; q)
+{
+    // TODO: one line is enough: a loop that calls What
+    //       until it reports that nothing was moved
+}</code></pre></div>
+
+</div></details>
+
+<p>כמה פעמים בסך הכול תזמן <code>SortQueue</code> את <code>What</code> עבור התור מסעיף א (התור המקורי)?</p>
+<div class="check" data-key="q1-calls" data-noshow><ol class="out-lines"><li><span class="ln">calls</span><input class="ans" data-answer="6"></li></ol></div>
+
+<p class="sub">ד. נסמן ב-<code>n</code> את מספר האיברים בתור. ענו ונמקו במחברת:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `SortQueue` במקרה הגרוע:", "a": ["`O(n)`", "`O(n log n)`", "`O(n²)`", "`O(n³)`"], "c": 2, "h": "כל זימון של What עולה O(n). כמה זימונים יכולים להיות?", "ex": "כל זימון של What הוא O(n) (Size ועוד n סבבים). בכל זימון האיבר הגדול ביותר שעוד לא במקומו מגיע לסוף, ולכן יש לכל היותר n זימונים. n·O(n) = O(n²)."}, {"q": "סיבוכיות `SortQueue` במקרה הטוב:", "a": ["`O(1)`", "`O(n)`", "`O(n²)`", "`O(log n)`"], "c": 1, "h": "מה קורה בזימון הראשון אם התור כבר ממוין?", "ex": "תור ממוין: הזימון הראשון מחזיר 0 והלולאה נעצרת. זימון אחד, O(n)."}, {"q": "לאיזה מהתורים `SortQueue` תזמן את `What` יותר פעמים? A = `(head) 5, 1, 2, 3, 4` או B = `(head) 2, 3, 4, 5, 1`", "a": ["A", "B", "אותו מספר פעמים", "תלוי במחשב"], "c": 1, "h": "נסו מעבר אחד על כל תור: מי מתקדם מהר, איבר גדול שצריך להגיע לסוף או איבר קטן שצריך להגיע לראש?", "ex": "ב-A מעבר אחד מעביר את 5 לסוף, והתור ממוין (2 זימונים). ב-B האיבר 1 מתקדם רק מקום אחד לכיוון הראש בכל מעבר, ולכן צריך 5 זימונים. איבר גדול 'קופץ' לסוף, איבר קטן 'זוחל' לראש."}]</script></div>
+
+</div>
+
+<div class="stage" id="q2" data-stage="2" data-title="מעקב: Secret" data-min="40" data-points="25" data-done="סיימתי את שאלה 2">
+<div class="stage-head"><span class="badge">2</span><h3>מעקב וניתוח: הפעולה Secret</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מעקב · תור ומחסנית · דוגמה נגדית · סיבוכיות</span>
+<p>לפניכם הפעולה <code>Secret</code>, שמקבלת תור של מספרים שלמים שונים מ-0. <code>Stack&lt;int&gt;</code> היא המחסנית המוכרת לכם.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Secret</span></div>
+<pre><code class="cs">public static bool Secret(Queue&lt;int&gt; q)
+{
+    Stack&lt;int&gt; s = new Stack&lt;int&gt;();
+    int n = Size(q);
+    for (int i = 0; i &lt; n; i++)
+    {
+        int x = q.Remove();
+        q.Insert(x);
+        if (!s.IsEmpty() &amp;&amp; s.Top() == -x)
+            s.Pop();
+        else
+            s.Push(x);
+    }
+    return s.IsEmpty();
+}</code></pre></div>
+
+<p class="sub">א. נתון התור:</p>
+
+<div class="stackline">q: (head) 3, 5, -5, 2, -2, -3, 4, -4 (tail)</div>
+
+<p>עקבו אחר הזימון <code>Secret(q)</code>. כל שורה היא סבב אחד של הלולאה. את <code>s</code> רשמו <b>מהראש אל הבסיס</b>. מחסנית ריקה: רשמו <code>-</code>.</p>
+<div class="check" data-key="q2-trace" data-noshow><div class="tbl"><table class="trace"><thead><tr><th><code>x</code></th><th><code>s.Top()</code> לפני הבדיקה</th><th>ערך התנאי</th><th><code>s</code> בסוף הסבב</th></tr></thead><tbody>
+<tr><td class="given">3</td><td><input class="ans" data-answer="-"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="3"></td></tr>
+<tr><td class="given">5</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="5, 3"></td></tr>
+<tr><td class="given">-5</td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="3"></td></tr>
+<tr><td class="given">2</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="2, 3"></td></tr>
+<tr><td class="given">-2</td><td><input class="ans" data-answer="2"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="3"></td></tr>
+<tr><td class="given">-3</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="-"></td></tr>
+<tr><td class="given">4</td><td><input class="ans" data-answer="-"></td><td><input class="ans" data-answer="false|שקר"></td><td><input class="ans" data-answer="4"></td></tr>
+<tr><td class="given">-4</td><td><input class="ans" data-answer="4"></td><td><input class="ans" data-answer="true|אמת"></td><td><input class="ans" data-answer="-"></td></tr>
+</tbody></table></div>
+<p>הערך המוחזר, ותוכן <code>q</code> בסיום (מהראש אל הסוף):</p><ol class="out-lines"><li><span class="ln">return</span><input class="ans" data-answer="true|אמת"></li><li><span class="ln">q (head→)</span><input class="ans" data-answer="3, 5, -5, 2, -2, -3, 4, -4"></li></ol></div>
+
+<p class="sub">ב. מה תחזיר הפעולה עבור כל אחד מהתורים הבאים?</p>
+
+<div class="check" data-key="q2-more" data-noshow><ol class="out-lines"><li><span class="ln">1, 2, -1, -2</span><input class="ans" data-answer="false|שקר"></li><li><span class="ln">7, -7, 7</span><input class="ans" data-answer="false|שקר"></li><li><span class="ln">4, -4, -6, 6</span><input class="ans" data-answer="true|אמת"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>האיבר נכנס למחסנית רק אם הוא לא "מבטל" את הראש שלה. <code>Secret</code> מחזירה <code>true</code> אם בסוף הכול התבטל.</p>
+</div></details>
+
+<p class="sub">ג. תלמיד טוען: "נסתכל על כל מספר חיובי כעל סוגר פותח, ועל המספר הנגדי לו כעל הסוגר הסוגר המתאים. <code>Secret</code> מחזירה <code>true</code> אם ורק אם הסוגריים בתור מאוזנים." הראו שהטענה <b>אינה נכונה</b>: תנו דוגמה לתור עם מספר איברים קטן ככל האפשר, שעבורו <code>Secret</code> מחזירה <code>true</code> אבל הסוגריים בו אינם מאוזנים.</p>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>בדקו את סעיף ב: מה קרה בתור השלישי? האם בכל זוג שהתבטל, הסוגר הפותח הגיע ראשון?</p>
+</div></details>
+
+<p class="sub">ד. שנו שורה אחת בפעולה כך שהטענה של התלמיד תהיה נכונה. איזה תיקון נכון?</p>
+
+<div class="quiz"><script type="application/json">[{"q": "איזה תנאי מתקן את הפעולה?", "a": ["`if (!s.IsEmpty() && s.Top() + x == 0)`", "`if (x < 0 && !s.IsEmpty() && s.Top() == -x)`", "`if (x > 0 && !s.IsEmpty() && s.Top() == -x)`", "`if (!s.IsEmpty() && s.Top() == x)`"], "c": 1, "h": "רק סוגר סוגר (מספר שלילי) רשאי לבטל את הראש.", "ex": "התנאי המקורי מבטל זוג גם כשהשלילי הגיע ראשון (למשל -1 ואז 1). התיקון מבטל רק כש-x שלילי וראש המחסנית הוא החיובי המתאים. מספר שלילי שאין לו התאמה נשאר במחסנית, ולכן הפעולה תחזיר false. התשובה הראשונה זהה לתנאי המקורי."}]</script></div>
+
+<p class="sub">ה. מהי סיבוכיות זמן הריצה של <code>Secret</code> כתלות ב-<code>n</code>, מספר האיברים בתור? נמקו ובחרו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `Secret`:", "a": ["`O(1)`", "`O(n)`", "`O(n²)`", "`O(n log n)`"], "c": 1, "h": "Size עולה O(n), ואחריה לולאה אחת. האם יש לולאה בתוך לולאה?", "ex": "Size: O(n). הלולאה: n סבבים, בכל סבב פעולות O(1) על התור ועל המחסנית. O(n) + O(n) = O(n)."}]</script></div>
+
+</div>
+
+<div class="stage" id="q3" data-stage="3" data-title="רצפים בתור" data-min="45" data-points="25" data-done="סיימתי את שאלה 3">
+<div class="stage-head"><span class="badge">3</span><h3>כתיבת פעולות: רצפים בתור</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">כתיבת קוד · לשמור על התור · בלי מבנה עזר · סיבוכיות</span>
+<p><b>רצף</b> בתור הוא סדרה של איברים <b>סמוכים</b> ושווים, שאי אפשר להאריך אותה. בתור <code>(head) 4, 4, 4, 7, 2, 2, 4, 4, 9 (tail)</code> יש 5 רצפים: שלוש פעמים 4, פעם אחת 7, פעמיים 2, פעמיים 4 ופעם אחת 9.</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static Queue&lt;int&gt; Compress(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>הפעולה מחזירה תור חדש ובו, לכל רצף ב-<code>q</code> לפי הסדר, שני איברים: הערך של הרצף, ואחריו האורך שלו. בסיום הפעולה <code>q</code> צריך להיות כמו בהתחלה. אם <code>q</code> ריק, יוחזר תור ריק.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>q:        (head) 4, 4, 4, 7, 2, 2, 4, 4, 9 (tail)
+returns:  (head) 4, 3, 7, 1, 2, 2, 4, 2, 9, 1 (tail)</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>מחזיקים שני משתנים: הערך של הרצף הנוכחי והאורך שלו. כשמגיע ערך אחר, הרצף הקודם הסתיים: מכניסים אותו לתוצאה. אל תשכחו את הרצף האחרון, שאחריו לא מגיע "ערך אחר".</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+if (q.IsEmpty()) return res;
+Queue&lt;int&gt; temp = new Queue&lt;int&gt;();
+int cur = q.Remove();
+temp.Insert(cur);
+int len = 1;
+while (!q.IsEmpty())
+{
+    // TODO: remove x, keep it in temp
+    // TODO: same as cur? len++   otherwise: insert cur and len to res, start a new run
+}
+// TODO: the last run
+// TODO: move temp back to q</code></pre></div>
+
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static void Expand(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>התור <code>q</code> מכיל זוגות (ערך, כמות), כמו התור שמחזירה <code>Compress</code>. הכמות היא מספר שלם אי-שלילי. הפעולה מחליפה, <b>בתוך <code>q</code> עצמו</b>, כל זוג בערך שחוזר מספר פעמים לפי הכמות. <b>אסור להשתמש במבנה עזר.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>before:  (head) 5, 2, 8, 1, 3, 4 (tail)
+after:   (head) 5, 5, 8, 3, 3, 3, 3 (tail)</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>חשבו מראש כמה זוגות יש (<code>Size(q) / 2</code>). בכל סבב מוציאים זוג אחד מהראש ומכניסים לסוף את הערך כמה פעמים שצריך. האיברים החדשים בסוף לא מפריעים, כי מספר הסבבים נקבע מראש.</p>
+</div></details>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int LongestRun(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>הפעולה מחזירה את הערך של הרצף הארוך ביותר ב-<code>q</code>. אם יש כמה רצפים ארוכים ביותר, יוחזר הערך של הראשון שבהם. הניחו ש-<code>q</code> אינו ריק. בסיום, <code>q</code> צריך להיות כמו בהתחלה. <b>חובה להשתמש בפעולה מסעיף א.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>(head) 4, 4, 4, 7, 2, 2, 4, 4, 9 (tail)   returns 4
+(head) 1, 1, 2, 2, 3 (tail)               returns 1
+(head) 6, 3, 3, 3, 5, 5, 5, 5 (tail)      returns 5</pre></div>
+
+<details class="think"><summary>שאלה למחשבה</summary><div class="inner">
+<p>בדוגמה הראשונה הערך 4 מופיע 5 פעמים בסך הכול. למה זה לא משנה את התשובה? מה הייתה מחזירה פעולה שסופרת מופעים במקום רצפים עבור <code>(head) 1, 2, 1, 2, 1, 3, 3 (tail)</code>?</p>
+</div></details>
+
+<p class="sub">ד. נסמן ב-<code>n</code> את מספר האיברים ב-<code>q</code> לפני הזימון של <code>Expand</code>, וב-<code>N</code> את מספר האיברים בו אחרי הזימון. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `Expand`:", "a": ["`O(n)`", "`O(N)`", "`O(n + N)`", "`O(n · N)`"], "c": 2, "h": "בדקו את התור (head) 7, 0, 8, 0, 9, 0 (tail). כמה איברים יש בו אחרי הפריסה? וכמה עבודה נעשתה?", "ex": "Size והלולאה על הזוגות: O(n). ההכנסות של הערכים: N בסך הכול. לכן O(n + N). אי אפשר לכתוב רק O(N): אם כל הכמויות 0, אז N = 0 אבל עדיין עוברים על n איברים. ואי אפשר רק O(n): כמות אחת גדולה יכולה ליצור הרבה יותר מ-n איברים."}]</script></div>
+
+</div>
+
+<div class="stage" id="q4" data-stage="4" data-title="סיבובים של תור" data-min="40" data-points="25" data-done="סיימתי את שאלה 4">
+<div class="stage-head"><span class="badge">4</span><h3>כתיבת פעולות: סיבובים של תור</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">כתיבת קוד · בלי מבנה עזר · להחזיר את התור · סיבוכיות</span>
+<p><b>סיבוב</b> של תור הוא הוצאת האיבר שבראש והכנסתו לסוף: <code>q.Insert(q.Remove())</code>. בשאלה זו <b>כל הערכים בתור שונים זה מזה</b>, ו<b>אסור להשתמש במבנה עזר</b> (רק משתנים פשוטים ו-<code>Size</code>).</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int RotateToMin(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>הפעולה מסובבת את התור עד שהאיבר הקטן ביותר נמצא בראש. הסדר המעגלי של האיברים לא משתנה. הפעולה מחזירה את מספר הסיבובים שביצעה <b>אחרי</b> שמצאה את המינימום (כלומר כמה איברים עברו מהראש לסוף). הניחו שהתור אינו ריק.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>before:  (head) 7, 9, 12, 2, 4, 5 (tail)
+after:   (head) 2, 4, 5, 7, 9, 12 (tail)     returns 3</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>שני מעברים: מעבר מלא אחד (n סיבובים, כך שהתור חוזר למצבו) שבו מוצאים את המינימום <b>ואת המיקום שלו</b>, ואחריו עוד מעבר חלקי של בדיוק "מיקום" סיבובים.</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool IsRotatedSorted(Queue&lt;int&gt; q)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם אפשר לקבל תור ממוין בסדר עולה על ידי סיבובים של <code>q</code>, ואחרת <code>false</code>. בסיום, <code>q</code> צריך להיות <b>בדיוק כמו בהתחלה</b>. <b>חובה להשתמש בפעולה מסעיף א.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>(head) 7, 9, 12, 2, 4, 5 (tail)    true
+(head) 7, 2, 9, 4 (tail)           false
+(head) 1, 3, 5, 8 (tail)           true
+(head) 4, 6, 1, 9, 2 (tail)        false</pre></div>
+
+<p>לפני שאתם כותבים: עבור התור <code>(head) 8, 1, 3, 5 (tail)</code>, מה תחזיר <code>RotateToMin</code>? וכמה סיבובים נוספים צריך אחר כך כדי להחזיר את התור למצבו המקורי?</p>
+<div class="check" data-key="q4-restore" data-noshow><ol class="out-lines"><li><span class="ln">returns</span><input class="ans" data-answer="1"></li><li><span class="ln">more</span><input class="ans" data-answer="3"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>אחרי <code>RotateToMin</code> התור צריך להיות ממוין. בודקים את זה במעבר מלא אחד (n סיבובים) עם משתנה שזוכר את האיבר הקודם. אחר כך משלימים את הסיבוב: אם <code>RotateToMin</code> החזירה <code>k</code>, צריך עוד <code>n - k</code> סיבובים (ואם <code>k</code> הוא 0, אף לא אחד).</p>
+</div></details>
+
+<details class="think"><summary>שאלה למחשבה</summary><div class="inner">
+<p>למה דרשנו שכל הערכים שונים? מצאו תור עם ערכים חוזרים שהוא סיבוב של תור ממוין, אבל <code>IsRotatedSorted</code> שלכם (שמסובבת אל המופע <b>הראשון</b> של המינימום) מחזירה עבורו <code>false</code>.</p>
+</div></details>
+
+<p class="sub">ג. נסמן ב-<code>n</code> את מספר האיברים בתור. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `IsRotatedSorted` (הפתרון עם `RotateToMin`):", "a": ["`O(1)`", "`O(n)`", "`O(n²)`", "`O(n log n)`"], "c": 1, "h": "כמה מעברים על התור יש, והאם אחד מהם בתוך לולאה?", "ex": "Size, RotateToMin (לכל היותר 2n סיבובים), בדיקת המיון (n) והשלמת הסיבוב (לכל היותר n): כולם בזה אחר זה. O(n)."}, {"q": "תלמיד אחר פתר כך: לכל אחד מ-n הסיבובים האפשריים הוא בדק אם התור ממוין (מעבר מלא). סיבוכיות הפתרון שלו:", "a": ["`O(n)`", "`O(n²)`", "`O(2n)`", "`O(n³)`"], "c": 1, "h": "n מצבים, ובכל מצב בדיקה של n איברים.", "ex": "n סיבובים, ולכל סיבוב בדיקה של O(n). n·O(n) = O(n²). הפתרון עם RotateToMin חוסך את זה, כי יש רק סיבוב אחד שיכול להיות ממוין: זה שהמינימום בראשו."}]</script></div>
+
+</div>
+
+<div class="stage" id="q5" data-stage="5" data-title="חדר מיון" data-min="40" data-points="25" data-done="סיימתי את שאלה 5">
+<div class="stage-head"><span class="badge">5</span><h3>תור של עצמים: חדר מיון</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">תור של עצמים · הכנסה במקום · פעולת עזר · סיבוכיות</span>
+<p>בחדר מיון המטופלים ממתינים בתור <code>Queue&lt;Patient&gt;</code>. המחלקה <code>Patient</code> נתונה (אין צורך לממש אותה):</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Patient (נתונה)</span></div>
+<pre><code class="cs">public class Patient
+{
+    private string name;
+    private int urgency;      // the higher, the more urgent
+
+    public Patient(string name, int urgency) { ... }
+    public string GetName() { ... }
+    public int GetUrgency() { ... }
+}</code></pre></div>
+
+<p>תור <b>מסודר</b> הוא תור שבו מטופל עם דחיפות גבוהה יותר נמצא לפני מטופל עם דחיפות נמוכה יותר, ומטופלים עם אותה דחיפות מסודרים לפי סדר ההגעה. בדוגמאות, <code>Noa(5)</code> הוא מטופל בשם Noa עם דחיפות 5.</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static void AddPatient(Queue&lt;Patient&gt; q, Patient p)</code></pre></div>
+
+<p>הפעולה מקבלת תור מסודר ומכניסה אליו את <code>p</code> במקום הנכון, כך שהתור יישאר מסודר. <code>p</code> הגיע אחרון, ולכן הוא נכנס <b>אחרי</b> כל המטופלים עם אותה דחיפות.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>before:          (head) Noa(5), Eli(3), Tom(3), Gil(1) (tail)
+add Ran(3):      (head) Noa(5), Eli(3), Tom(3), Ran(3), Gil(1) (tail)
+add Maya(4):     (head) Noa(5), Maya(4), Eli(3), Tom(3), Ran(3), Gil(1) (tail)
+add Dan(1):      (head) Noa(5), Maya(4), Eli(3), Tom(3), Ran(3), Gil(1), Dan(1) (tail)
+add Lior(6):     (head) Lior(6), Noa(5), Maya(4), Eli(3), Tom(3), Ran(3), Gil(1), Dan(1) (tail)</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>אפשר בלי מבנה עזר: מעבר אחד מלא על התור (בעזרת <code>Size</code>), ומשתנה בוליאני שזוכר אם <code>p</code> כבר נכנס. מכניסים את <code>p</code> רגע <b>לפני</b> המטופל הראשון שהדחיפות שלו נמוכה משלו. ואם אין כזה?</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">int n = Size(q);
+bool placed = false;
+for (int i = 0; i &lt; n; i++)
+{
+    Patient x = q.Remove();
+    // TODO: if p was not placed yet and p is more urgent than x: insert p first
+    q.Insert(x);
+}
+// TODO: what if p was not placed at all?</code></pre></div>
+
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static Queue&lt;Patient&gt; Reorder(Queue&lt;Patient&gt; q)</code></pre></div>
+
+<p>התור <code>q</code> <b>אינו</b> מסודר (המטופלים בו לפי סדר ההגעה בלבד). הפעולה מחזירה תור חדש ומסודר עם כל המטופלים. מותר ש-<code>q</code> יתרוקן. <b>חובה להשתמש בפעולה מסעיף א.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>q:        (head) A(2), B(5), C(2), D(4), E(5) (tail)
+returns:  (head) B(5), E(5), D(4), A(2), C(2) (tail)</pre></div>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int CountAhead(Queue&lt;Patient&gt; q, int urgency)</code></pre></div>
+
+<p><code>q</code> מסודר. הפעולה מחזירה כמה מטופלים יטופלו <b>לפני</b> מטופל חדש עם הדחיפות <code>urgency</code>, אם הוא יגיע עכשיו. בסיום, <code>q</code> צריך להיות כמו בהתחלה. עבור התור האחרון בדוגמה של סעיף א, מה תחזיר הפעולה?</p>
+<div class="check" data-key="q5-ahead" data-noshow><ol class="out-lines"><li><span class="ln">urgency 3</span><input class="ans" data-answer="6"></li><li><span class="ln">urgency 4</span><input class="ans" data-answer="3"></li><li><span class="ln">urgency 1</span><input class="ans" data-answer="8"></li><li><span class="ln">urgency 7</span><input class="ans" data-answer="0"></li></ol></div>
+
+<p class="sub">ד. נסמן ב-<code>n</code> את מספר המטופלים. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `Reorder`:", "a": ["`O(n)`", "`O(n log n)`", "`O(n²)`", "`O(1)`"], "c": 2, "h": "AddPatient עוברת על כל התור החדש. כמה פעמים מזמנים אותה, ומה גודל התור בכל פעם?", "ex": "הזימון ה-i של AddPatient עובר על i-1 מטופלים: 0 + 1 + ... + (n-1) = n(n-1)/2, כלומר O(n²)."}, {"q": "ואם `q` שהתקבל ב-`Reorder` כבר מסודר?", "a": ["`O(n)`, כי אין מה להזיז", "`O(n²)`, כי AddPatient עוברת תמיד על כל התור", "`O(1)`", "`O(n log n)`"], "c": 1, "h": "האם AddPatient שלכם עוצרת באמצע, או עוברת תמיד על כל התור כדי להחזיר אותו לסדר?", "ex": "בתור אי אפשר 'לעצור באמצע': כדי שהתור יחזור לסדרו צריך לסובב אותו עד הסוף. לכן כל זימון עדיין O(גודל התור), וגם במקרה הזה O(n²)."}]</script></div>
+
+</div>
+
+<div class="stage" id="q6" data-stage="6" data-title="תת-סדרה וקטע" data-min="45" data-points="25" data-done="סיימתי את שאלה 6">
+<div class="stage-head"><span class="badge">6</span><h3>כתיבת פעולות: תת-סדרה וקטע רצוף</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">שני תורים · לשמור על התורים · פעולת עזר · סיבוכיות</span>
+<p>בכל הסעיפים בשאלה זו, בסיום הפעולה <b>שני התורים צריכים להיות כמו בהתחלה</b>. <code>n</code> הוא מספר האיברים ב-<code>q1</code> ו-<code>m</code> מספר האיברים ב-<code>q2</code>.</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool IsSubsequence(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם כל האיברים של <code>q2</code> מופיעים ב-<code>q1</code> <b>באותו הסדר</b>, לא בהכרח צמודים זה לזה. אחרת יוחזר <code>false</code>. תור ריק הוא תת-סדרה של כל תור. <b>הפעולה צריכה להיות ביעילות <code>O(n + m)</code>, ובלי מבנה עזר.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>q1 = (head) 3, 8, 1, 6, 2, 8, 5 (tail)
+q2 = (head) 8, 6, 5 (tail)    true
+q2 = (head) 8, 2, 6 (tail)    false
+q2 = (head) 8, 8 (tail)       true</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>עוברים על <code>q1</code> פעם אחת (סיבוב מלא). הראש של <code>q2</code> הוא "האיבר שמחפשים עכשיו". כשמוצאים אותו, מסובבים את <code>q2</code> פעם אחת, וסופרים כמה כבר נמצאו.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p>בסוף, <code>q2</code> סובב רק כמספר האיברים שנמצאו. כדי שיחזור למצבו, צריך להשלים את הסיבובים עד <code>m</code>. שימו לב גם לא לבדוק את <code>q2.Head()</code> אחרי שכל האיברים כבר נמצאו.</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool Equal(Queue&lt;int&gt; a, Queue&lt;int&gt; b)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם בשני התורים אותם איברים באותו סדר. שימו לב: גם אם מגלים הבדל באמצע, התורים צריכים לחזור למצבם.</p>
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool IsSegment(Queue&lt;int&gt; q1, Queue&lt;int&gt; q2)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם <code>q2</code> מופיע ב-<code>q1</code> <b>כקטע רצוף</b>. הניחו ש-<code>q2</code> אינו ריק. מותר להשתמש בתור עזר אחד, שישמש "חלון" באורך <code>m</code> שזז לאורך <code>q1</code>. <b>חובה להשתמש בפעולה מסעיף ב.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>q1 = (head) 3, 8, 1, 6, 2, 8, 5 (tail)
+q2 = (head) 6, 2, 8 (tail)    true
+q2 = (head) 8, 6 (tail)       false     (but IsSubsequence returns true)
+q2 = (head) 5 (tail)          true</pre></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>בכל סבב: מכניסים לחלון את האיבר הבא של <code>q1</code>. אם בחלון יותר מ-<code>m</code> איברים, מוציאים מהראש שלו (האיבר הכי ישן). כשבחלון בדיוק <code>m</code> איברים, משווים אותו ל-<code>q2</code> עם <code>Equal</code>. אל תעצרו את המעבר על <code>q1</code> באמצע, כדי שיחזור למצבו.</p>
+</div></details>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `IsSegment` שכתבתם:", "a": ["`O(n + m)`", "`O(n · m)`", "`O(n²)`", "`O(m²)`"], "c": 1, "h": "כמה פעמים מזמנים את Equal, ומה עולה כל זימון?", "ex": "n סבבים, ובכל סבב לכל היותר זימון אחד של Equal על שני תורים באורך m: O(m). סך הכול O(n·m)."}, {"q": "למה ב-`IsSubsequence` אפשר להגיע ל-`O(n + m)` וב-`IsSegment` (בפתרון הזה) לא?", "a": ["כי בתת-סדרה אף פעם לא צריך 'לחזור אחורה' ב-q2", "כי IsSegment משתמשת בתור עזר", "כי Size היא O(n)", "אין הבדל, שתיהן O(n + m)"], "c": 0, "h": "מה קורה ב-IsSegment כשההתאמה נכשלת באמצע הקטע?", "ex": "בתת-סדרה, איבר שנמצא כבר לא צריך לבדוק שוב, ולכן כל איבר נבדק פעם אחת. בקטע רצוף, התאמה שנכשלת באמצע מחייבת להתחיל את ההשוואה מחדש מהמקום הבא, ולכן בכל מקום משווים עד m איברים."}]</script></div>
+
+</div>
+
+<div class="stage" id="q7" data-stage="7" data-title="תור של תורים" data-min="40" data-points="25" data-done="סיימתי את שאלה 7">
+<div class="stage-head"><span class="badge">7</span><h3>כתיבת פעולות: תור של תורים</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">תור של תורים · לשמור על כל התורים · סיבוכיות</span>
+<p><code>qq</code> הוא תור שכל איבר בו הוא תור של מספרים שלמים: <code>Queue&lt;Queue&lt;int&gt;&gt;</code>. בדוגמאות, כל תור פנימי נכתב בסוגריים מרובעים מהראש לסוף, ו-<code>[]</code> הוא תור פנימי ריק:</p>
+<div class="stackline">qq: (head) [4, 1, 7], [9], [2, 8, 3, 5], [], [6, 6] (tail)</div>
+
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int MaxSumPlace(Queue&lt;Queue&lt;int&gt;&gt; qq)</code></pre></div>
+
+<p>הפעולה מחזירה את <b>המקום</b> (החל מ-1) של התור הפנימי שסכום האיברים בו הגדול ביותר. אם יש כמה כאלה, יוחזר המקום של הראשון. סכום של תור ריק הוא 0. הניחו ש-<code>qq</code> אינו ריק. בסיום, <b><code>qq</code> וכל התורים הפנימיים</b> צריכים להיות כמו בהתחלה. בדוגמה הפעולה תחזיר 3 (הסכומים: 12, 9, 18, 0, 12).</p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>כתבו קודם פעולת עזר <code>int Sum(Queue&lt;int&gt; q)</code> שמחזירה סכום ומשאירה את התור כמו שהיה. אחר כך עוברים על <code>qq</code> עם <code>Size(qq)</code>: מוציאים תור פנימי, מחשבים את הסכום שלו, ומחזירים אותו לסוף <code>qq</code>.</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static Queue&lt;int&gt; RoundRobin(Queue&lt;Queue&lt;int&gt;&gt; qq)</code></pre></div>
+
+<p>הפעולה מחזירה תור חדש שנבנה <b>בתורנות</b>: איבר אחד מהתור הפנימי הראשון, איבר אחד מהשני, וכן הלאה, ושוב מההתחלה, עד שכל התורים הפנימיים מתרוקנים. תור פנימי שהתרוקן מדלגים עליו. מותר ש-<code>qq</code> והתורים הפנימיים יתרוקנו.</p>
+<p>לפני שאתם כותבים: מה תחזיר הפעולה עבור <code>qq</code> שבדוגמה? רשמו מהראש אל הסוף.</p>
+<div class="check" data-key="q7-rr" data-noshow><ol class="out-lines"><li><span class="ln">returns</span><input class="ans" data-answer="4, 9, 2, 6, 1, 8, 6, 7, 3, 5"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>אין צורך במונים או בגודל. בכל סבב מוציאים תור פנימי מראש <code>qq</code>. אם הוא לא ריק, מוציאים ממנו איבר אחד לתוצאה ו<b>מחזירים אותו לסוף <code>qq</code></b>. אם הוא ריק, פשוט לא מחזירים אותו. מתי הלולאה נעצרת?</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">Queue&lt;int&gt; res = new Queue&lt;int&gt;();
+while (!qq.IsEmpty())
+{
+    Queue&lt;int&gt; cur = qq.Remove();
+    // TODO: if cur is not empty: one value to res, and cur back to qq
+}
+return res;</code></pre></div>
+
+</div></details>
+
+<p class="sub">ג. נסמן ב-<code>k</code> את מספר התורים הפנימיים וב-<code>N</code> את מספר המספרים בכולם יחד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `RoundRobin`:", "a": ["`O(k)`", "`O(N)`", "`O(N + k)`", "`O(N · k)`"], "c": 2, "h": "כמה פעמים בסך הכול מוציאים תור פנימי מ-qq? ספרו בנפרד את הפעמים שהוא לא ריק ואת הפעמים שהוא ריק.", "ex": "כל הוצאה של תור לא ריק מעבירה מספר אחד לתוצאה: N פעמים בסך הכול. כל תור פנימי מוצא ריק פעם אחת בדיוק ואז נעלם: k פעמים. N + k סבבים של O(1). אם רק N, תור עם הרבה תורים ריקים נשכח; אם N·k, ספרנו פעמיים."}]</script></div>
+
+</div>
+
+</section>
+<div class="start-box"><h3>סיימתם את מה שבחרתם?</h3><p>בחלק 2 יש 7 שאלות על מחסנית, ובחלק 3 יש 7 שאלות על מחלקות ועצמים. <a href="part-2.html">לחלק 2: מחסנית</a>.</p></div>
+
+<nav class="part-nav" aria-label="חלקי המטלה"></nav>
+</main>
+<aside class="ticket-col"></aside>
+</div>
+
+<footer>מבני נתונים: תרגול למבחן, תור, מחסנית ומחלקות | מדעי המחשב</footer>
+<script src="../assets/assignment.js"></script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול למבחן, חלק 3: מחלקות ועצמים</title>
+<link rel="stylesheet" href="../assets/assignment.css">
+</head>
+<body data-part="3">
+<script type="application/json" id="series">{"id": "exam-queue-stack-classes", "title": "תרגול למבחן: תור, מחסנית ומחלקות", "parts": [{"title": "תור", "href": "part-1.html"}, {"title": "מחסנית", "href": "part-2.html"}, {"title": "מחלקות ועצמים", "href": "part-3.html"}]}</script>
+
+<header class="top">
+  <div class="top-inner">
+    <nav class="crumbs" aria-label="ניווט"></nav>
+    <h1>תרגול למבחן, חלק 3: מחלקות ועצמים</h1>
+    <p class="lead">שאלות בסגנון הבגרות על מחלקות: מעקב אחר הפניות, כתיבת מחלקה, מערך של עצמים, עצם מורכב ובנאי מעתיק. בכל שאלה יש רמזים, ולרוב השאלות יש Main עם פלט צפוי לבדיקה.</p>
+    <ul class="facts"><li><b>שאלות:</b> 7</li><li><b>בוחרים:</b> כמה שרוצים, בכל סדר</li><li><b>שפה:</b> <bdi dir="ltr">C#</bdi></li></ul>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<div class="start-box">
+  <h3>מחלקות ועצמים, בסגנון הבגרות</h3>
+  <ul>
+    <li>השאלות בנויות כמו שאלות על מחלקות בבגרות (899271): נותנים מחלקה עם התכונות שלה, ומבקשים "ממשו" פעולה בונה, פעולות פנימיות ופעולות חיצוניות על מערך של עצמים.</li>
+    <li>"פעולה פנימית" נכתבת בתוך המחלקה. "פעולה חיצונית" היא <code>public static</code>, מחוץ למחלקה, ומשתמשת רק בפעולות הציבוריות של המחלקות.</li>
+    <li>"חובה להשתמש בפעולה מסעיף..." = פתרון שלא משתמש בה אינו מלא, גם אם הקוד עובד. מותר להשתמש בפעולות נתונות ובפעולות מסעיפים קודמים בלי לממש אותן שוב.</li>
+    <li>בשאלות עם פלט צפוי: כתבו את המחלקות, הריצו את ה-Main שבשאלה, והשוו לפלט. כתבו קודם במחברת.</li>
+    <li>הפתרונות המלאים אצל המורה. השאלות על התור והמחסנית נמצאות ב<a href="part-1.html">חלק 1</a> וב<a href="part-2.html">חלק 2</a>.</li>
+  </ul>
+</div>
+
+<section class="qpick" id="pick"><h2>בחרו שאלה</h2>
+<div class="qfilter" role="group" aria-label="סינון שאלות"><button type="button" data-f="all" aria-pressed="true">הכול</button><button type="button" data-f="trace" aria-pressed="false">מעקב</button><button type="button" data-f="class" aria-pressed="false">כתיבת מחלקה</button><button type="button" data-f="array" aria-pressed="false">מערך של עצמים</button><button type="button" data-f="composite" aria-pressed="false">עצם מורכב</button><button type="button" data-f="bigo" aria-pressed="false">סיבוכיות</button></div>
+<div class="qgrid">
+<a class="qcard" href="#c1" data-tags="trace"><span class="qc-top"><span class="qc-n">שאלה 1</span></span><span class="qc-t">מעקב: הפניות במערך</span><span class="qc-d">מה יודפס: שתי הפניות לאותו עצם, פרמטר שמקבל עצם חדש, והעתקה של מערך.</span><span class="qc-tags"><span class="chip trace">מה יודפס</span><span class="chip ">הפניות</span><span class="chip ">מערך של עצמים</span></span></a>
+<a class="qcard" href="#c2" data-tags="class array bigo"><span class="qc-top"><span class="qc-n">שאלה 2</span></span><span class="qc-t">שבר</span><span class="qc-d">כתיבת מחלקה מאפס עם צמצום ונרמול בפעולה הבונה, ופעולות חיצוניות על מערך עם null.</span><span class="qc-tags"><span class="chip ">כתיבת מחלקה</span><span class="chip ">מערך של עצמים</span><span class="chip ">null</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#c3" data-tags="composite array"><span class="qc-top"><span class="qc-n">שאלה 3</span></span><span class="qc-t">מעלית</span><span class="qc-d">עצם מורכב עם מערך ומונה: כניסה לפי משקל, יציאה בקומה עם צמצום המערך, ובחירת מעלית.</span><span class="qc-tags"><span class="chip ">עצם מורכב</span><span class="chip ">מערך עם מונה</span><span class="chip ">הזזת איברים</span></span></a>
+<a class="qcard" href="#c4" data-tags="composite trace"><span class="qc-top"><span class="qc-n">שאלה 4</span></span><span class="qc-t">בנאי מעתיק: קבוצה</span><span class="qc-d">שלוש גרסאות של בנאי מעתיק: מה יודפס בכל אחת, ולמה שחקן אחד דורס שחקן אחר.</span><span class="qc-tags"><span class="chip ">בנאי מעתיק</span><span class="chip ">רדוד ועמוק</span><span class="chip trace">מה יודפס</span></span></a>
+<a class="qcard" href="#c5" data-tags="array bigo"><span class="qc-top"><span class="qc-n">שאלה 5</span></span><span class="qc-t">מכירות</span><span class="qc-d">פעולות חיצוניות על <bdi dir="ltr">Sale[]</bdi>: מוכר מוביל, מערך מונים לחודשים, ורצף של שלושה חודשים.</span><span class="qc-tags"><span class="chip ">מערך של עצמים</span><span class="chip ">מערך מונים</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#c6" data-tags="class array"><span class="qc-top"><span class="qc-n">שאלה 6</span></span><span class="qc-t">טבלת שיאים</span><span class="qc-d">מערך ממוין בתוך מחלקה: הכנסה במקום, הוצאה, שחקן שכבר בטבלה, וטבלה מלאה.</span><span class="qc-tags"><span class="chip ">כתיבת מחלקה</span><span class="chip ">מערך ממוין</span><span class="chip ">הזזת איברים</span></span></a>
+<a class="qcard" href="#c7" data-tags="class composite"><span class="qc-top"><span class="qc-n">שאלה 7</span></span><span class="qc-t">ספר מתכונים</span><span class="qc-d">שלוש רמות: מרכיב, מתכון וספר. מיזוג מרכיבים, העתקה עמוקה עם שינוי כמויות, ו-null.</span><span class="qc-tags"><span class="chip ">עצם מורכב</span><span class="chip ">שלוש רמות</span><span class="chip ">העתקה עמוקה</span><span class="chip ">null</span></span></a>
+</div></section>
+<section id="questions"><h2>השאלות</h2>
+<div class="stage" id="c1" data-stage="1" data-title="מעקב: הפניות" data-min="30" data-points="25" data-done="סיימתי את שאלה 1">
+<div class="stage-head"><span class="badge">1</span><h3>מעקב: הפניות במערך של עצמים</h3><span class="time">כ-30 דקות</span></div>
+<span class="principle">מה יודפס · הפניות · עצם כפרמטר · העתקה של מערך</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>נתונה המחלקה <code>Token</code>:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Token</span></div>
+<pre><code class="cs">public class Token
+{
+    private int value;
+    public Token(int value) { this.value = value; }
+    public int GetValue() { return value; }
+    public void SetValue(int value) { this.value = value; }
+}</code></pre></div>
+
+<p>ונתונה התוכנית:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Program</span></div>
+<pre><code class="cs">public static void Change(Token t)
+{
+    t.SetValue(t.GetValue() * 2);
+    t = new Token(100);
+    t.SetValue(t.GetValue() + 1);
+}
+
+public static Token Twin(Token t)
+{
+    return new Token(t.GetValue());
+}
+
+public static void Main()
+{
+    Token[] arr = new Token[4];
+    arr[0] = new Token(5);
+    arr[1] = arr[0];
+    arr[2] = Twin(arr[0]);
+    Change(arr[1]);
+    arr[3] = arr[2];
+    arr[2] = new Token(arr[0].GetValue() + arr[3].GetValue());
+    Console.WriteLine(arr[0].GetValue());                    // line 1
+    Console.WriteLine(arr[2].GetValue());                    // line 2
+    Console.WriteLine(arr[3].GetValue());                    // line 3
+    Console.WriteLine(arr[0] == arr[1]);                     // line 4
+    Console.WriteLine(arr[2] == arr[3]);                     // line 5
+    for (int i = 0; i &lt; arr.Length; i++)
+        arr[i].SetValue(arr[i].GetValue() + i);
+    for (int i = 0; i &lt; arr.Length; i++)
+        Console.Write(arr[i].GetValue() + " ");              // line 6
+    Console.WriteLine();
+    Token[] copy = new Token[4];
+    for (int i = 0; i &lt; 4; i++)
+        copy[i] = arr[i];
+    copy[0].SetValue(0);
+    copy[3] = new Token(0);
+    Console.WriteLine(arr[1].GetValue() + " " + arr[3].GetValue());   // line 7
+}</code></pre></div>
+
+<p class="sub">א. מה תדפיס התוכנית? רשמו כל שורה בנפרד (בשורה 6, המספרים מופרדים ברווח).</p>
+
+<div class="check" data-key="c1-out" data-noshow><ol class="out-lines"><li><span class="ln">line 1</span><input class="ans" data-answer="10"></li><li><span class="ln">line 2</span><input class="ans" data-answer="15"></li><li><span class="ln">line 3</span><input class="ans" data-answer="5"></li><li><span class="ln">line 4</span><input class="ans" data-answer="True|true"></li><li><span class="ln">line 5</span><input class="ans" data-answer="False|false"></li><li><span class="ln">line 6</span><input class="ans" data-answer="11 11 17 8"></li><li><span class="ln">line 7</span><input class="ans" data-answer="0 8"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>ציירו טבלת זיכרון: לכל עצם <code>Token</code> קופסה עם הערך שלו, ולכל תא במערך חץ אל הקופסה. בכל פעם שמופיע <code>new</code> מציירים קופסה חדשה. <code>arr[1] = arr[0]</code> לא יוצר קופסה, רק חץ נוסף.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p>ב-<code>Change</code>: השורה הראשונה משנה את העצם ש-<code>t</code> מצביע עליו, כלומר את העצם של <code>arr[0]</code> ו-<code>arr[1]</code>. מהשורה השנייה, <code>t</code> מצביע על עצם חדש, ומה שקורה לו לא משפיע על המערך.</p>
+</div></details>
+
+<p class="sub">ב. כמה עצמים מסוג <code>Token</code> נוצרו במהלך כל התוכנית (כולל עצמים שאף משתנה כבר לא מצביע עליהם)? וכמה מערכים מסוג <code>Token[]</code>?</p>
+
+<div class="check" data-key="c1-count" data-noshow><ol class="out-lines"><li><span class="ln">Token</span><input class="ans" data-answer="5"></li><li><span class="ln">Token[]</span><input class="ans" data-answer="2"></li></ol></div>
+
+<p class="sub">ג. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "רוצים ש-`Change` תגרום ל-`arr[1]` להצביע על עצם חדש עם הערך 100, בלי לשנות את `arr[0]`. מה נכון?", "a": ["מספיק להוריד את השורה הראשונה של Change", "אי אפשר עם הכותרת `void Change(Token t)`: הפעולה צריכה להחזיר את העצם החדש, וב-Main כותבים `arr[1] = Change(arr[1]);`", "מספיק לכתוב `t.SetValue(100)`", "צריך להפוך את value ל-public"], "c": 1, "h": "השמה לפרמטר t משנה רק את העותק של ההפניה שנמצא בתוך הפעולה.", "ex": "הפרמטר t הוא עותק של ההפניה. השמה ל-t לא משנה את arr[1]. SetValue היה משנה את העצם המשותף, ולכן גם את arr[0]. הדרך הנכונה: להחזיר הפניה לעצם החדש ולבצע את ההשמה בתוך Main."}, {"q": "אחרי השורה `copy[0].SetValue(0);` מה הערך של `arr[0].GetValue()`?", "a": ["11", "0", "10", "שגיאת ריצה"], "c": 1, "h": "המערך copy חדש, אבל מה נמצא בתאים שלו?", "ex": "copy הוא מערך חדש, אבל התאים שלו מכילים את אותן הפניות כמו arr. copy[0] ו-arr[0] מצביעים על אותו עצם, ולכן גם arr[0] (וגם arr[1]) הם 0. לעומת זאת, copy[3] = new Token(0) משנה רק את התא במערך copy."}]</script></div>
+
+</div>
+
+<div class="stage" id="c2" data-stage="2" data-title="שבר" data-min="45" data-points="25" data-done="סיימתי את שאלה 2">
+<div class="stage-head"><span class="badge">2</span><h3>מחלקה: שבר</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">כתיבת מחלקה · פעולה בונה שמנרמלת · null במערך · סיבוכיות</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>רוצים לייצג <b>שבר</b>: מונה ומכנה, שניהם מספרים שלמים. המכנה לעולם אינו 0.</p>
+<p>כל שבר נשמר <b>בצורה מצומצמת ומנורמלת</b>: המכנה תמיד חיובי, והמונה והמכנה מצומצמים עד הסוף. למשל, <code>new Fraction(6, -8)</code> נשמר כ-<code>-3/4</code>, ו-<code>new Fraction(0, 5)</code> נשמר כ-<code>0/1</code>.</p>
+<p class="sub">א. ממשו את המחלקה <code>Fraction</code>, הכוללת:</p>
+
+<ol class="req"><li>תכונות: <code>num</code> (מונה) ו-<code>den</code> (מכנה).</li>
+<li>פעולה בונה <code>Fraction(int num, int den)</code> ששומרת את השבר בצורה מצומצמת ומנורמלת. מותר לכתוב פעולת עזר פרטית <code>private static int Gcd(int a, int b)</code> שמחזירה את המחלק המשותף הגדול ביותר.</li>
+<li>פעולות <code>GetNum()</code> ו-<code>GetDen()</code>.</li>
+<li><code>Fraction Add(Fraction other)</code>: מחזירה שבר <b>חדש</b> שהוא סכום שני השברים. השברים המקוריים לא משתנים.</li>
+<li><code>bool IsEqual(Fraction other)</code>: האם שני השברים שווים.</li>
+<li><code>int CompareTo(Fraction other)</code>: מחזירה <code>-1</code> אם השבר הנוכחי קטן מ-<code>other</code>, <code>1</code> אם הוא גדול, ו-<code>0</code> אם הם שווים.</li>
+<li><code>ToString()</code> שמחזירה את השבר בצורה <code>num/den</code>.</li></ol>
+<details><summary>רמז 1</summary><div class="inner">
+<p>אלגוריתם אוקלידס: כל עוד <code>b != 0</code>, מחליפים את <code>(a, b)</code> ב-<code>(b, a % b)</code>. בסוף <code>a</code> הוא המחלק המשותף. שימו לב: לשלוח ל-<code>Gcd</code> את הערך המוחלט של המונה (<code>Math.Abs</code>), ולטפל בסימן של המכנה <b>לפני</b> הצמצום.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p><code>Add</code> לא צריכה לצמצם בעצמה: <code>a/b + c/d = (ad + cb) / bd</code>, והפעולה הבונה של השבר החדש כבר תצמצם. ב-<code>CompareTo</code> משווים <code>a·d</code> עם <code>c·b</code>. למה מותר לכפול בלי לחשוש שהכיוון יתהפך?</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static Fraction Sum(Fraction[] arr)</code></pre></div>
+
+<p>הפעולה מחזירה את סכום כל השברים במערך. ייתכן שבחלק מהתאים יש <code>null</code>: מדלגים עליהם.</p>
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int CountDistinct(Fraction[] arr)</code></pre></div>
+
+<p>הפעולה מחזירה כמה ערכים <b>שונים</b> יש במערך (<code>1/2</code> ו-<code>2/4</code> הם אותו ערך). הניחו שאין במערך <code>null</code>. <b>חובה להשתמש בפעולה <code>IsEqual</code>.</b></p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>סופרים איבר רק אם הוא <b>הראשון</b> מסוגו: לכל איבר בודקים אם יש איבר שווה לו <b>לפניו</b> במערך.</p>
+</div></details>
+
+<p>בדיקה: הריצו את ה-Main הבא והשוו לפלט.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Fraction f1 = new Fraction(6, -8);
+Fraction f2 = new Fraction(-3, -12);
+Fraction f3 = new Fraction(0, 5);
+Console.WriteLine(f1 + " " + f2 + " " + f3);
+Console.WriteLine(f1.Add(f2) + " " + f2.Add(new Fraction(3, 4)));
+Console.WriteLine(f1.CompareTo(f2) + " " + f2.CompareTo(new Fraction(2, 8)));
+Console.WriteLine(new Fraction(2, 4).IsEqual(new Fraction(-1, -2)));
+
+Fraction[] arr = { new Fraction(1, 2), null, new Fraction(2, 4), new Fraction(1, 3),
+                   null, new Fraction(-2, -6), new Fraction(5, 6) };
+Console.WriteLine(Sum(arr));
+Fraction[] full = { new Fraction(1, 2), new Fraction(2, 4), new Fraction(1, 3),
+                    new Fraction(-2, -6), new Fraction(5, 6), new Fraction(3, 6) };
+Console.WriteLine(CountDistinct(full));</code></pre></div>
+
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">פלט צפוי</span></div>
+<pre>-3/4 1/4 0/1
+-1/2 1/1
+-1 0
+True
+5/2
+3</pre></div>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "למה `IsEqual` יכולה להשוות פשוט `num == other.num && den == other.den`?", "a": ["כי כל שבר נשמר מצומצם ומנורמל, ולכל ערך יש צורה אחת בלבד", "כי C# משווה שברים אוטומטית", "כי המכנה תמיד 1", "אסור, חייבים כפל בהצלבה"], "c": 0, "h": "האם יכולים להיות שני עצמים עם אותו ערך אבל מונה ומכנה שונים?", "ex": "הפעולה הבונה מבטיחה צורה אחת לכל ערך: 2/4 ו-(-1)/(-2) נשמרים שניהם כ-1/2. בלי הנרמול, היינו צריכים להשוות num·other.den עם other.num·den."}, {"q": "סיבוכיות `CountDistinct` כתלות באורך המערך `n`:", "a": ["`O(n)`", "`O(n²)`", "`O(n log n)`", "`O(1)`"], "c": 1, "h": "לכל איבר, עם כמה איברים משווים?", "ex": "לאיבר ה-i משווים עם עד i איברים שלפניו: 0 + 1 + ... + (n-1) = O(n²)."}]</script></div>
+
+</div>
+
+<div class="stage" id="c3" data-stage="3" data-title="מעלית" data-min="45" data-points="25" data-done="סיימתי את שאלה 3">
+<div class="stage-head"><span class="badge">3</span><h3>עצם מורכב: מעלית</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">עצם מורכב · מערך עם מונה · הזזה בלי חורים · פעולה חיצונית</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>בבניין יש מעליות. כל אדם שנכנס למעלית אומר לאיזו קומה הוא רוצה להגיע. המחלקה <code>Person</code> נתונה:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Person (נתונה)</span></div>
+<pre><code class="cs">public class Person
+{
+    private string name;
+    private int weight;
+    private int target;      // the floor this person wants to reach
+
+    public Person(string name, int weight, int target) { ... }
+    public string GetName() { ... }
+    public int GetWeight() { ... }
+    public int GetTarget() { ... }
+}</code></pre></div>
+
+<p>חלק מהמחלקה <code>Elevator</code> נתון:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Elevator</span></div>
+<pre><code class="cs">public class Elevator
+{
+    private Person[] people;   // the people inside, in places 0 .. count-1
+    private int count;
+    private int maxWeight;
+    private int floor;         // the current floor
+
+    public int GetFloor() { return floor; }
+    public int GetCount() { return count; }
+    public string Names() { ... }    // given: the names of the people inside, comma separated
+    ...
+}</code></pre></div>
+
+<p class="sub">א. ממשו את הפעולות הבאות במחלקה <code>Elevator</code>:</p>
+
+<ol class="req"><li>פעולה בונה <code>Elevator(int capacity, int maxWeight)</code>: מעלית ריקה בקומה 0, שיכולה להכיל לכל היותר <code>capacity</code> אנשים.</li>
+<li><code>int CurrentWeight()</code>: סכום המשקלים של האנשים במעלית.</li>
+<li><code>bool CanEnter(Person p)</code>: מחזירה <code>true</code> אם <code>p</code> יכול להיכנס: יש מקום פנוי, המשקל הכולל אחרי הכניסה לא יעבור את <code>maxWeight</code>, וקומת היעד של <code>p</code> <b>שונה</b> מהקומה הנוכחית.</li>
+<li><code>bool Enter(Person p)</code>: אם <code>p</code> יכול להיכנס, מכניסה אותו ומחזירה <code>true</code>. אחרת מחזירה <code>false</code>. <b>חובה להשתמש ב-<code>CanEnter</code>.</b></li></ol>
+<p class="sub">ב. ממשו במחלקה <code>Elevator</code> פעולה שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public int ArriveAt(int newFloor)</code></pre></div>
+
+<p>המעלית מגיעה לקומה <code>newFloor</code>. כל האנשים שזו קומת היעד שלהם יוצאים. האנשים שנשארים צריכים להיות <b>ברצף מתחילת המערך, באותו הסדר</b> שבו נכנסו, והתאים שהתפנו בסוף צריכים להיות <code>null</code>. הפעולה מחזירה את מספר האנשים שיצאו.</p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>מעבר אחד עם שני אינדקסים: <code>i</code> עובר על כל האנשים, ו-<code>k</code> מצביע על המקום הבא שבו ישב מי <b>שנשאר</b>. מי שנשאר מועתק ל-<code>people[k]</code> ו-<code>k</code> גדל. בסוף <code>k</code> הוא המונה החדש.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">floor = newFloor;
+int k = 0;
+for (int i = 0; i &lt; count; i++)
+{
+    // TODO: if people[i] stays: copy to people[k], k++
+}
+// TODO: null in places k .. count-1, how many left, count = k</code></pre></div>
+
+</div></details>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int BestElevator(Elevator[] els, Person p, int from)</code></pre></div>
+
+<p><code>p</code> מחכה בקומה <code>from</code>. הפעולה מחזירה את המקום (האינדקס) במערך של המעלית ש-<code>p</code> יכול להיכנס אליה ושהקומה שלה הכי קרובה ל-<code>from</code>. אם יש כמה, יוחזר האינדקס הקטן ביותר. אם <code>p</code> לא יכול להיכנס לאף מעלית, יוחזר <code>-1</code>. <b>חובה להשתמש ב-<code>CanEnter</code>.</b></p>
+<p>בדיקה: הריצו את ה-Main הבא והשוו לפלט.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Elevator e = new Elevator(4, 300);
+Console.WriteLine(e.Enter(new Person("Noa", 60, 3)) + " " + e.Enter(new Person("Ido", 90, 5)) + " "
+                + e.Enter(new Person("Gal", 70, 3)) + " " + e.Enter(new Person("Ben", 85, 7)));
+Console.WriteLine(e.Enter(new Person("Tal", 50, 2)) + " " + e.CurrentWeight() + " " + e.Names());
+Console.WriteLine(e.ArriveAt(3) + " " + e.Names() + " " + e.GetCount());
+Console.WriteLine(e.Enter(new Person("Lea", 50, 2)) + " " + e.Enter(new Person("Ron", 40, 3)) + " " + e.Names());
+Console.WriteLine(e.ArriveAt(5) + " " + e.Names());
+
+Elevator[] els = { new Elevator(2, 200), new Elevator(4, 400), new Elevator(4, 400) };
+els[0].Enter(new Person("Avi", 80, 4));
+els[1].ArriveAt(9);
+els[2].ArriveAt(2);
+els[2].Enter(new Person("Bat", 330, 6));
+Person dov = new Person("Dov", 80, 6);
+Console.WriteLine(BestElevator(els, dov, 5) + " " + BestElevator(els, dov, 1));
+Console.WriteLine(BestElevator(els, new Person("Max", 150, 1), 0));
+Console.WriteLine(BestElevator(els, new Person("Zoe", 90, 9), 8));
+Console.WriteLine(BestElevator(els, new Person("Kai", 500, 3), 0));</code></pre></div>
+
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">פלט צפוי</span></div>
+<pre>True True True False
+True 270 Noa,Ido,Gal,Tal
+2 Ido,Tal 2
+True False Ido,Tal,Lea
+1 Tal,Lea
+1 0
+1
+0
+-1</pre></div>
+
+<details class="think"><summary>שאלה למחשבה</summary><div class="inner">
+<p>בשורה הרביעית של הפלט, למה Ron לא נכנס, אף שיש מקום ומשקל? ובשורה השמינית, למה Zoe לא נכנסת למעלית שנמצאת בקומה 9, הקרובה אליה ביותר?</p>
+</div></details>
+
+</div>
+
+<div class="stage" id="c4" data-stage="4" data-title="בנאי מעתיק" data-min="40" data-points="25" data-done="סיימתי את שאלה 4">
+<div class="stage-head"><span class="badge">4</span><h3>עצם מורכב: בנאי מעתיק רדוד ועמוק</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">בנאי מעתיק · מערך משותף · מונה נפרד · העתקה עמוקה בשלוש רמות</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>נתונות המחלקות <code>Player</code> ו-<code>Team</code>:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Player, Team</span></div>
+<pre><code class="cs">public class Player
+{
+    private string name;
+    private int goals;
+    public Player(string name, int goals) { this.name = name; this.goals = goals; }
+    public Player(Player other) { name = other.name; goals = other.goals; }
+    public string GetName() { return name; }
+    public int GetGoals() { return goals; }
+    public void AddGoal() { goals++; }
+}
+
+public class Team
+{
+    private string name;
+    private Player[] players;
+    private int count;
+
+    public Team(string name, int max) { this.name = name; players = new Player[max]; count = 0; }
+    public void AddPlayer(Player p) { players[count] = p; count++; }
+    public Player GetPlayer(int i) { return players[i]; }
+    public int GetCount() { return count; }
+    public int TotalGoals() { ... }     // the sum of goals of the players 0 .. count-1
+
+    public Team(Team other) { ... }     // copy constructor: version A, B or C
+}</code></pre></div>
+
+<p>לפניכם שלוש גרסאות של הבנאי המעתיק של <code>Team</code>:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלוש גרסאות</span></div>
+<pre><code class="cs">// Version A
+public Team(Team other)
+{
+    name = other.name;
+    count = other.count;
+    players = other.players;
+}
+
+// Version B
+public Team(Team other)
+{
+    name = other.name;
+    count = other.count;
+    players = new Player[other.players.Length];
+    for (int i = 0; i &lt; count; i++)
+        players[i] = other.players[i];
+}
+
+// Version C
+public Team(Team other)
+{
+    name = other.name;
+    count = other.count;
+    players = new Player[other.players.Length];
+    for (int i = 0; i &lt; count; i++)
+        players[i] = new Player(other.players[i]);
+}</code></pre></div>
+
+<p>ונתונה התוכנית:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Team t1 = new Team("Lions", 5);
+t1.AddPlayer(new Player("Avi", 3));
+t1.AddPlayer(new Player("Bar", 1));
+Team t2 = new Team(t1);
+t1.GetPlayer(0).AddGoal();
+t1.AddPlayer(new Player("Dana", 2));
+t2.AddPlayer(new Player("Omer", 0));
+Console.WriteLine(t1.GetPlayer(0) == t2.GetPlayer(0));
+Console.WriteLine(t2.GetCount());
+Console.WriteLine(t2.TotalGoals());
+Console.WriteLine(t1.TotalGoals());
+Console.WriteLine(t1.GetPlayer(2).GetName());</code></pre></div>
+
+<p class="sub">א. מה תדפיס התוכנית עם כל אחת מהגרסאות? מלאו את הטבלה.</p>
+
+<div class="check" data-key="c4-table" data-noshow><div class="tbl"><table class="trace"><thead><tr><th>גרסה</th><th>שורה 1</th><th>שורה 2</th><th>שורה 3</th><th>שורה 4</th><th>שורה 5</th></tr></thead><tbody>
+<tr><td class="given">A</td><td><input class="ans" data-answer="True|true"></td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="Omer"></td></tr>
+<tr><td class="given">B</td><td><input class="ans" data-answer="True|true"></td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="7"></td><td><input class="ans" data-answer="Dana"></td></tr>
+<tr><td class="given">C</td><td><input class="ans" data-answer="False|false"></td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="4"></td><td><input class="ans" data-answer="7"></td><td><input class="ans" data-answer="Dana"></td></tr>
+</tbody></table></div>
+</div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>ציירו לכל גרסה את הזיכרון: כמה מערכים <code>Player[]</code> יש, וכמה עצמים <code>Player</code>. שימו לב ש-<code>count</code> הוא <b>משתנה רגיל</b> (int): כל קבוצה מחזיקה מונה משלה, גם אם המערך משותף.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p>בגרסה A, אחרי ש-<code>t1</code> הוסיפה את Dana למקום 2, המונה של <code>t2</code> עדיין 2. איפה <code>t2</code> תכניס את Omer?</p>
+</div></details>
+
+<p class="sub">ב. איזו גרסה היא העתקה <b>עמוקה</b> (deep copy)? ומה הבעיה בגרסה B, אם אחרי ההעתקה מוסיפים שער לשחקן של <code>t1</code>?</p>
+
+<p class="sub">ג. נתונה המחלקה <code>League</code> (ליגה), שמחזיקה מערך של קבוצות:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">League</span></div>
+<pre><code class="cs">public class League
+{
+    private string name;
+    private Team[] teams;
+    private int count;
+    ...
+}</code></pre></div>
+
+<p>ממשו בנאי מעתיק <code>public League(League other)</code> שיוצר העתקה עמוקה לגמרי: שינוי בכל קבוצה או שחקן של הליגה המקורית לא ישפיע על ההעתק. הניחו שהבנאי המעתיק של <code>Team</code> הוא גרסה C. <b>חובה להשתמש בו.</b></p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>העתקה עמוקה בשלוש רמות: מערך חדש של קבוצות, וכל קבוצה מועתקת בבנאי המעתיק שלה, שבעצמו יוצר מערך חדש ושחקנים חדשים.</p>
+</div></details>
+
+<p class="sub">ד. בחרו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "בגרסה A, כמה מערכים מסוג `Player[]` קיימים אחרי השורה `Team t2 = new Team(t1);`?", "a": ["0", "1", "2", "3"], "c": 1, "h": "האם בגרסה A מופיע `new Player[...]`?", "ex": "בגרסה A אין new: t2.players מצביע על אותו מערך של t1. יש מערך אחד, עם שתי הפניות אליו. לכן שתי הקבוצות כותבות לאותם תאים, אבל כל אחת עם מונה משלה, וזה מה שגרם ל-Omer לדרוס את Dana."}]</script></div>
+
+</div>
+
+<div class="stage" id="c5" data-stage="5" data-title="מכירות" data-min="40" data-points="25" data-done="סיימתי את שאלה 5">
+<div class="stage-head"><span class="badge">5</span><h3>מערך של עצמים: מכירות</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">פעולה חיצונית · מערך של עצמים · מערך מונים · סיבוכיות</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>חברה שומרת את כל המכירות של השנה במערך <code>Sale[]</code>. המחלקה <code>Sale</code> נתונה. המערך מלא (אין בו <code>null</code>), ואותו מוכר יכול להופיע בהרבה מכירות, גם באותו חודש.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Sale (נתונה)</span></div>
+<pre><code class="cs">public class Sale
+{
+    private string seller;
+    private int month;        // 1 .. 12
+    private double amount;
+
+    public Sale(string seller, int month, double amount) { ... }
+    public string GetSeller() { ... }
+    public int GetMonth() { ... }
+    public double GetAmount() { ... }
+}</code></pre></div>
+
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static string TopSeller(Sale[] sales)</code></pre></div>
+
+<p>הפעולה מחזירה את שם המוכר שסכום כל המכירות שלו הגדול ביותר. הניחו שיש מוכר אחד כזה. אין לכם את רשימת המוכרים מראש.</p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>לכל מכירה <code>i</code>: סכמו את כל המכירות במערך שהמוכר שלהן הוא המוכר של מכירה <code>i</code>. זה הסכום הכולל של אותו מוכר. מוכר שמופיע כמה פעמים יחושב כמה פעמים, וזה בסדר.</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int BestMonth(Sale[] sales)</code></pre></div>
+
+<p>הפעולה מחזירה את מספר החודש (1 עד 12) שבו סכום המכירות הכולל הגדול ביותר. אם יש כמה, יוחזר הראשון. <b>הפעולה צריכה להיות ביעילות <code>O(n)</code></b>, כאשר <code>n</code> הוא אורך המערך.</p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>מערך מונים: <code>double[] total = new double[13];</code> (מקום 0 לא בשימוש). מעבר אחד על המכירות ממלא אותו, ומעבר על 12 החודשים מוצא את הגדול.</p>
+</div></details>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool HasStreak(Sale[] sales, string seller)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם ל-<code>seller</code> יש מכירות בשלושה חודשים רצופים לפחות (למשל בחודשים 4, 5 ו-6). <b>הפעולה צריכה להיות ביעילות <code>O(n)</code>.</b></p>
+<p>בדיקה: מה ידפיס ה-Main הבא? מלאו, ואחר כך הריצו את הפעולות שלכם.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Sale[] sales = {
+    new Sale("Rina", 1, 500), new Sale("Yoni", 2, 900), new Sale("Rina", 2, 300),
+    new Sale("Adi", 3, 1200), new Sale("Yoni", 3, 400), new Sale("Rina", 4, 600),
+    new Sale("Rina", 3, 100), new Sale("Adi", 5, 200), new Sale("Yoni", 2, 100) };
+Console.WriteLine(TopSeller(sales));
+Console.WriteLine(BestMonth(sales));
+Console.WriteLine(HasStreak(sales, "Rina") + " " + HasStreak(sales, "Yoni") + " " + HasStreak(sales, "Adi"));</code></pre></div>
+
+<div class="check" data-key="c5-out" data-noshow><ol class="out-lines"><li><span class="ln">line 1</span><input class="ans" data-answer="Rina"></li><li><span class="ln">line 2</span><input class="ans" data-answer="3"></li><li><span class="ln">line 3</span><input class="ans" data-answer="True False False|true false false"></li></ol></div>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `TopSeller` שבפתרון של הרמז:", "a": ["`O(n)`", "`O(n²)`", "`O(12n)`", "`O(n log n)`"], "c": 1, "h": "לכל אחת מ-n המכירות עוברים על כל המערך.", "ex": "n · n השוואות: O(n²). כאן אי אפשר מערך מונים פשוט, כי המוכרים הם מחרוזות ולא מספרים בטווח קטן."}, {"q": "למה ב-`BestMonth` אפשר להגיע ל-`O(n)` וב-`TopSeller` (בכלים שלמדנו) לא?", "a": ["כי לחודשים יש טווח קטן וידוע (1 עד 12) שמתאים לאינדקסים של מערך", "כי double מהיר יותר מ-string", "כי בחודשים אין כפילויות", "אין הבדל"], "c": 0, "h": "מה צריך כדי להשתמש במערך מונים?", "ex": "מערך מונים דורש שכל ערך יתורגם ישירות לאינדקס. מספר חודש הוא כבר אינדקס. לשם של מוכר אין אינדקס קבוע."}]</script></div>
+
+</div>
+
+<div class="stage" id="c6" data-stage="6" data-title="טבלת שיאים" data-min="45" data-points="25" data-done="סיימתי את שאלה 6">
+<div class="stage-head"><span class="badge">6</span><h3>מחלקה: טבלת שיאים</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">מערך ממוין בתוך מחלקה · הכנסה והוצאה · מקרי קצה</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>במשחק מחשב יש <b>טבלת שיאים</b> עם מספר מקומות קבוע. בטבלה נשמרים עצמים מסוג <code>Score</code> (שם ונקודות). המחלקה <code>Score</code> נתונה, עם הפעולה הבונה <code>Score(string name, int points)</code> והפעולות <code>GetName()</code> ו-<code>GetPoints()</code>.</p>
+<p>המחלקה <code>Leaderboard</code> מחזיקה מערך <code>Score[] top</code> ומונה <code>count</code>. הטבלה <b>ממוינת מהגבוה לנמוך</b>, והתוצאות נמצאות ברצף בתחילת המערך. בתוצאות שוות, מי שנכנס קודם נמצא למעלה. <b>כל שם מופיע בטבלה פעם אחת לכל היותר.</b> הפעולה <code>string Show()</code> נתונה.</p>
+<p class="sub">א. ממשו את המחלקה <code>Leaderboard</code>:</p>
+
+<ol class="req"><li>תכונות ופעולה בונה <code>Leaderboard(int size)</code>: טבלה ריקה עם <code>size</code> מקומות.</li>
+<li><code>int GetRank(string name)</code>: המקום של השחקן בטבלה (החל מ-1), או <code>-1</code> אם הוא לא בטבלה.</li>
+<li><code>bool Add(string name, int points)</code>: מוסיפה תוצאה, לפי הכללים הבאים, ומחזירה <code>true</code> אם הטבלה השתנתה:
+<ul><li>השחקן <b>כבר בטבלה</b>: אם התוצאה החדשה גבוהה מהתוצאה שלו, התוצאה הישנה יוצאת והחדשה נכנסת במקום הנכון. אחרת, אין שינוי.</li>
+<li>השחקן לא בטבלה, ויש מקום: התוצאה נכנסת במקום הנכון.</li>
+<li>השחקן לא בטבלה, והטבלה מלאה: אם התוצאה גבוהה <b>ממש</b> מהתוצאה האחרונה, האחרונה יוצאת והחדשה נכנסת במקום הנכון. אחרת, אין שינוי.</li></ul></li></ol>
+<details><summary>רמז 1</summary><div class="inner">
+<p>כתבו שתי פעולות עזר פרטיות וכל הכללים יהיו קצרים: <code>RemoveAt(int i)</code> (מזיזה את מה שאחרי <code>i</code> מקום אחד למעלה) ו-<code>InsertSorted(Score s)</code> (מניחה שיש מקום, ומזיזה מקום אחד למטה את כל מי שהתוצאה שלו <b>נמוכה ממש</b> משל <code>s</code>).</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">private void InsertSorted(Score s)
+{
+    int i = count;
+    while (i &gt; 0 &amp;&amp; /* TODO: the one above i has fewer points than s */)
+    {
+        top[i] = top[i - 1];
+        i--;
+    }
+    // TODO: place s at i, count++
+}</code></pre></div>
+
+</div></details>
+
+<p>לפני שאתם מריצים: מלאו את מה שיודפס בשורות 3 עד 7 של ה-Main הבא (בכל שורה: הערך המוחזר, ואחרי הקו את הטבלה). שתי השורות הראשונות ושורה 8 נתונות.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Leaderboard lb = new Leaderboard(3);
+Console.WriteLine(lb.Add("Ori", 50) + " " + lb.Add("Mia", 80) + " " + lb.Add("Tal", 50));
+Console.WriteLine(lb.Show());
+Console.WriteLine(lb.Add("Gil", 50) + " | " + lb.Show());
+Console.WriteLine(lb.Add("Gil", 60) + " | " + lb.Show());
+Console.WriteLine(lb.Add("Mia", 70) + " | " + lb.Show());
+Console.WriteLine(lb.Add("Ori", 95) + " | " + lb.Show());
+Console.WriteLine(lb.Add("Gil", 90) + " | " + lb.Show());
+Console.WriteLine(lb.GetRank("Gil") + " " + lb.GetRank("Mia") + " " + lb.GetRank("Tal"));</code></pre></div>
+
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">פלט צפוי (חלקי)</span></div>
+<pre>True True True
+Mia 80, Ori 50, Tal 50
+...
+2 3 -1</pre></div>
+
+<div class="check" data-key="c6-table" data-noshow><div class="tbl"><table class="trace"><thead><tr><th>שורה</th><th><code>Add</code> מחזירה</th><th><code>Show()</code> אחרי ההוספה</th></tr></thead><tbody>
+<tr><td class="given">3: Gil 50</td><td><input class="ans" data-answer="False|false"></td><td><input class="ans" data-answer="Mia 80, Ori 50, Tal 50"></td></tr>
+<tr><td class="given">4: Gil 60</td><td><input class="ans" data-answer="True|true"></td><td><input class="ans" data-answer="Mia 80, Gil 60, Ori 50"></td></tr>
+<tr><td class="given">5: Mia 70</td><td><input class="ans" data-answer="False|false"></td><td><input class="ans" data-answer="Mia 80, Gil 60, Ori 50"></td></tr>
+<tr><td class="given">6: Ori 95</td><td><input class="ans" data-answer="True|true"></td><td><input class="ans" data-answer="Ori 95, Mia 80, Gil 60"></td></tr>
+<tr><td class="given">7: Gil 90</td><td><input class="ans" data-answer="True|true"></td><td><input class="ans" data-answer="Ori 95, Gil 90, Mia 80"></td></tr>
+</tbody></table></div>
+</div>
+
+<details class="think"><summary>שאלה למחשבה</summary><div class="inner">
+<p>בשורה 4, Tal יצא מהטבלה ולא Ori, אף ששניהם עם 50 נקודות. איזה כלל קבע את זה? ובשורה 7: מה היה קורה אם הייתם קודם מכניסים את התוצאה החדשה של Gil ורק אחר כך מוציאים את הישנה?</p>
+</div></details>
+
+</div>
+
+<div class="stage" id="c7" data-stage="7" data-title="ספר מתכונים" data-min="45" data-points="25" data-done="סיימתי את שאלה 7">
+<div class="stage-head"><span class="badge">7</span><h3>עצם מורכב בשלוש רמות: ספר מתכונים</h3><span class="time">כ-45 דקות</span></div>
+<span class="principle">שלוש רמות · עותק פנימי · העתקה עמוקה · null</span>
+<div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/co1-summary.pdf" target="_blank" rel="noopener">תקציר: מחלקה ועצם (PDF)</a><a class="ref pdf" href="../../files/co2-summary.pdf" target="_blank" rel="noopener">תקציר: מערך של עצמים (PDF)</a><a class="ref pdf" href="../../files/co3-summary.pdf" target="_blank" rel="noopener">תקציר: עצם מורכב (PDF)</a></div>
+<p>אפליקציית בישול שומרת מתכונים. המחלקה <code>Ingredient</code> (מרכיב) נתונה:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Ingredient (נתונה)</span></div>
+<pre><code class="cs">public class Ingredient
+{
+    private string name;
+    private double grams;
+    private double calPer100;     // calories in 100 grams
+
+    public Ingredient(string name, double grams, double calPer100) { ... }
+    public string GetName() { ... }
+    public double GetGrams() { ... }
+    public double GetCalPer100() { ... }
+    public void SetGrams(double grams) { ... }
+    public double Calories() { return grams * calPer100 / 100; }
+}</code></pre></div>
+
+<p>המחלקה <code>Recipe</code> (מתכון) מחזיקה שם, מערך <code>Ingredient[] items</code> ומונה <code>count</code>. במתכון <b>אין שני מרכיבים עם אותו שם</b>. המחלקה <code>Cookbook</code> (ספר) מחזיקה מערך <code>Recipe[] recipes</code> ומונה.</p>
+<p class="sub">א. ממשו במחלקה <code>Recipe</code>:</p>
+
+<ol class="req"><li>פעולה בונה <code>Recipe(string name, int max)</code>, ופעולות <code>GetName()</code>, <code>GetCount()</code> ו-<code>GetItem(int i)</code>.</li>
+<li><code>int Find(string ingName)</code>: המקום של המרכיב עם השם הזה, או <code>-1</code>.</li>
+<li><code>bool Add(Ingredient ing)</code>: אם יש כבר מרכיב עם אותו שם, מוסיפה את הגרמים של <code>ing</code> למרכיב הקיים. אחרת, אם יש מקום, מוסיפה <b>עותק חדש</b> של <code>ing</code> (לא את <code>ing</code> עצמו). מחזירה <code>false</code> רק אם אין מקום. <b>חובה להשתמש ב-<code>Find</code>.</b></li>
+<li><code>double TotalCalories()</code>: סך הקלוריות במתכון.</li></ol>
+<p class="sub">ב. ממשו במחלקה <code>Recipe</code> פעולה שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public Recipe Scaled(double factor)</code></pre></div>
+
+<p>הפעולה מחזירה מתכון <b>חדש</b> עם אותו שם ואותו מספר מקומות, שבו כל כמות מוכפלת ב-<code>factor</code>. המתכון המקורי ומרכיביו לא משתנים, גם אם אחר כך משנים את המתכון החדש.</p>
+<p class="sub">ג. ממשו במחלקה <code>Cookbook</code> פעולה בונה, <code>void AddRecipe(Recipe r)</code>, ופעולה שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public Recipe Lightest(double maxCalories)</code></pre></div>
+
+<p>הפעולה מחזירה את המתכון עם הכי מעט קלוריות, מבין המתכונים שיש בהם <b>לכל היותר</b> <code>maxCalories</code> קלוריות. אם אין אף מתכון כזה, מוחזר <code>null</code>.</p>
+<p class="sub">ד. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int CountCommon(Recipe a, Recipe b)</code></pre></div>
+
+<p>הפעולה מחזירה את מספר שמות המרכיבים שמופיעים בשני המתכונים.</p>
+<p>בדיקה: הריצו את ה-Main הבא והשוו לפלט.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">Recipe pan = new Recipe("Pancakes", 5);
+Ingredient flour = new Ingredient("flour", 200, 360);
+pan.Add(flour);
+pan.Add(new Ingredient("milk", 250, 60));
+pan.Add(new Ingredient("egg", 100, 140));
+pan.Add(new Ingredient("flour", 50, 360));
+Console.WriteLine(pan.GetCount() + " " + pan.TotalCalories());
+Console.WriteLine(flour.GetGrams() + " " + pan.GetItem(0).GetGrams());
+
+Recipe half = pan.Scaled(0.5);
+half.Add(new Ingredient("sugar", 20, 400));
+Console.WriteLine(half.TotalCalories() + " " + pan.TotalCalories());
+Console.WriteLine(pan.GetCount() + " " + half.GetCount());
+
+Recipe salad = new Recipe("Salad", 4);
+salad.Add(new Ingredient("tomato", 300, 20));
+salad.Add(new Ingredient("egg", 50, 140));
+salad.Add(new Ingredient("oil", 15, 880));
+Console.WriteLine(CountCommon(pan, salad));
+
+Cookbook book = new Cookbook(5);
+book.AddRecipe(pan);
+book.AddRecipe(half);
+book.AddRecipe(salad);
+Console.WriteLine(book.Lightest(1000).GetName());
+Console.WriteLine(book.Lightest(100) == null);</code></pre></div>
+
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">פלט צפוי</span></div>
+<pre>3 1190
+200 250
+675 1190
+3 4
+1
+Salad
+True</pre></div>
+
+<details class="think"><summary>שאלה למחשבה</summary><div class="inner">
+<p>שורה 2 בפלט: <code>flour</code> נשאר 200, אבל במתכון יש 250. מה היה מודפס אם <code>Add</code> הייתה שומרת את <code>ing</code> עצמו במערך (בלי עותק)? ולמה זה מסוכן?</p>
+</div></details>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>ב-<code>Scaled</code> אל תעתיקו את ההפניות למרכיבים: צרו לכל מרכיב <code>Ingredient</code> חדש עם הכמות המוכפלת. אפשר להשתמש ב-<code>Add</code> של המתכון החדש, כי היא כבר יוצרת עותק.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p>ב-<code>Lightest</code>: התחילו עם <code>Recipe best = null</code>. לפני שמשווים ל-<code>best.TotalCalories()</code>, בודקים ש-<code>best</code> אינו <code>null</code>.</p>
+</div></details>
+
+</div>
+
+</section>
+<div class="start-box"><h3>סיימתם את מה שבחרתם?</h3><p>רוצים לדמות מבחן? בחרו שאלה אחת מ<a href="part-1.html">חלק 1 (תור)</a>, אחת מ<a href="part-2.html">חלק 2 (מחסנית)</a> ושתיים מהדף הזה, וענו ברצף בלי רמזים.</p></div>
+
+<nav class="part-nav" aria-label="חלקי המטלה"></nav>
+</main>
+<aside class="ticket-col"></aside>
+</div>
+
+<footer>מבני נתונים: תרגול למבחן, תור, מחסנית ומחלקות | מדעי המחשב</footer>
+<script src="../assets/assignment.js"></script>
+</body>
+</html>

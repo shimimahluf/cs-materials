@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול למבחן, חלק 2: מחסנית</title>
+<link rel="stylesheet" href="../assets/assignment.css">
+</head>
+<body data-part="2">
+<script type="application/json" id="series">{"id": "exam-queue-stack-classes", "title": "תרגול למבחן: תור, מחסנית ומחלקות", "parts": [{"title": "תור", "href": "part-1.html"}, {"title": "מחסנית", "href": "part-2.html"}, {"title": "מחלקות ועצמים", "href": "part-3.html"}]}</script>
+
+<header class="top">
+  <div class="top-inner">
+    <nav class="crumbs" aria-label="ניווט"></nav>
+    <h1>תרגול למבחן, חלק 2: מחסנית</h1>
+    <p class="lead">שאלות בסגנון הבגרות על מחסנית: מעקב אחר פעולה, "מה מבצעת הפעולה", כתיבת פעולות, מחלקה שבנויה ממחסניות, מחסנית של עצמים ושילוב של מחסנית ותור, וסיבוכיות זמן ריצה.</p>
+    <ul class="facts"><li><b>שאלות:</b> 7 (2 מעקב, 5 כתיבת קוד)</li><li><b>בוחרים:</b> כמה שרוצים, בכל סדר</li><li><b>שפה:</b> <bdi dir="ltr">C#</bdi>, המחלקה Stack&lt;T&gt;</li></ul>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<div class="exam-note">
+  <h3>איך משתמשים בדף</h3>
+  <ul>
+    <li>כל שאלה בנויה כמו שאלה בבחינת הבגרות (899271). <b>בחרו את השאלות שאתם רוצים</b>, בכל סדר.</li>
+    <li>כתבו את התשובות <b>במחברת</b>, ואחר כך הריצו ב-Visual Studio עם הדוגמה שבשאלה. בטבלאות המעקב ובשורות הפלט אפשר למלא בדף וללחוץ "בדיקה".</li>
+    <li>הפתרונות המלאים אצל המורה. הזמנים הם הערכה בלבד, לא מגבלה.</li>
+  </ul>
+</div>
+
+<section id="api">
+  <h2>הנחיות וממשק המחלקה Stack&lt;T&gt;</h2>
+  <ul>
+    <li>כל הפעולות נכתבות בשפת <bdi dir="ltr">C#</bdi>. מותר להשתמש רק בפעולות שבממשק שלמטה ובמחסניות עזר. בשאלות 6 ו-7 מותר גם תור (<a href="part-1.html#api">ממשק התור בחלק 1</a>).</li>
+    <li>"בסיום הפעולה המחסנית צריכה להיות כמו בהתחלה" = אותם איברים, באותו סדר.</li>
+    <li>בשאלות על סיבוכיות יש לבטא את הסיבוכיות כתלות בגודל הקלט <b>ולנמק</b>.</li>
+    <li>בדוגמאות, מחסנית נכתבת מהראש אל הבסיס: <code>(top) 4, 6, 3 (bottom)</code>.</li>
+  </ul>
+  <div class="tbl"><table class="map"><thead><tr><th>פעולה</th><th>תיאור</th><th>סיבוכיות</th></tr></thead><tbody>
+    <tr><td><code>Stack&lt;T&gt;()</code></td><td>פעולה בונה: יוצרת מחסנית ריקה</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>void Push(T x)</code></td><td>מכניסה את x לראש המחסנית</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>T Pop()</code></td><td>מוציאה ומחזירה את האיבר שבראש. הנחה: המחסנית אינה ריקה</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>T Top()</code></td><td>מחזירה את האיבר שבראש בלי להוציא אותו. הנחה: המחסנית אינה ריקה</td><td><code>O(1)</code></td></tr>
+    <tr><td><code>bool IsEmpty()</code></td><td>מחזירה true אם המחסנית ריקה, אחרת false</td><td><code>O(1)</code></td></tr>
+  </tbody></table></div>
+  <div class="refs"><span class="lbl">צריכים תזכורת?</span><a class="ref pdf" href="../../files/st1-summary.pdf" target="_blank" rel="noopener">תקציר: מחסנית כקופסה שחורה (PDF)</a><a class="ref pdf" href="../../files/st2-summary.pdf" target="_blank" rel="noopener">תקציר: מעבר בלי להרוס (PDF)</a><a class="ref pdf" href="../../files/tc2-summary.pdf" target="_blank" rel="noopener">תקציר: סיבוכיות (PDF)</a></div>
+</section>
+
+<section class="qpick" id="pick"><h2>בחרו שאלה</h2>
+<div class="qfilter" role="group" aria-label="סינון שאלות"><button type="button" data-f="all" aria-pressed="true">הכול</button><button type="button" data-f="trace" aria-pressed="false">מעקב</button><button type="button" data-f="write" aria-pressed="false">כתיבת קוד</button><button type="button" data-f="objects" aria-pressed="false">מחסנית של עצמים</button><button type="button" data-f="bigo" aria-pressed="false">סיבוכיות</button></div>
+<div class="qgrid">
+<a class="qcard" href="#s1" data-tags="trace bigo"><span class="qc-top"><span class="qc-n">שאלה 1</span></span><span class="qc-t">מעקב: הפעולה Mystery</span><span class="qc-d">לולאה בתוך לולאה שהיא בכל זאת <bdi dir="ltr">O(n)</bdi>: מעקב, משמעות וסיבוכיות.</span><span class="qc-tags"><span class="chip trace">מעקב</span><span class="chip ">מה מבצעת הפעולה</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s2" data-tags="trace bigo"><span class="qc-top"><span class="qc-n">שאלה 2</span></span><span class="qc-t">מעקב: הפעולה Secret</span><span class="qc-d">ארבע לולאות, ערכי k מיוחדים, וזימונים חוזרים בלולאה.</span><span class="qc-tags"><span class="chip trace">מעקב</span><span class="chip ">זימון בלולאה</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s3" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 3</span></span><span class="qc-t">צמצום זוגות</span><span class="qc-d">מחיקת זוגות סמוכים שווים שוב ושוב, במעבר אחד ב-<bdi dir="ltr">O(n)</bdi>.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">מחסנית עזר</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s4" data-tags="write trace bigo"><span class="qc-top"><span class="qc-n">שאלה 4</span></span><span class="qc-t">מחסנית עם מינימום</span><span class="qc-d">המחלקה MinStack: כל הפעולות, כולל המינימום, ב-<bdi dir="ltr">O(1)</bdi>.</span><span class="qc-tags"><span class="chip ">מחלקה</span><span class="chip trace">מעקב</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s5" data-tags="write bigo objects"><span class="qc-top"><span class="qc-n">שאלה 5</span></span><span class="qc-t">ערימת ארגזים</span><span class="qc-d">מחסנית של ארגזים <bdi dir="ltr">Stack&lt;Box&gt;</bdi>: יציבות, הכנסה במקום, וספירת ארגזים לא בטוחים ב-<bdi dir="ltr">O(n)</bdi>.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">מחסנית של עצמים</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s6" data-tags="write bigo"><span class="qc-top"><span class="qc-n">שאלה 6</span></span><span class="qc-t">סכומים בחלון</span><span class="qc-d">סכום של כל k איברים רצופים, ב-<bdi dir="ltr">O(n)</bdi> ולא ב-<bdi dir="ltr">O(n·k)</bdi>, עם תור עזר.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">מחסנית ותור</span><span class="chip bigo">סיבוכיות</span></span></a>
+<a class="qcard" href="#s7" data-tags="write trace bigo"><span class="qc-top"><span class="qc-n">שאלה 7</span></span><span class="qc-t">מסילה צדדית</span><span class="qc-d">האם אפשר לסדר קרונות מחדש בעזרת מחסנית אחת? כתיבת פעולה וספירת סידורים.</span><span class="qc-tags"><span class="chip ">כתיבת קוד</span><span class="chip ">מחסנית ותור</span><span class="chip bigo">סיבוכיות</span></span></a>
+</div></section>
+<section id="questions"><h2>השאלות</h2>
+<div class="stage" id="s1" data-stage="1" data-title="מעקב: Mystery" data-min="40" data-points="25" data-done="סיימתי את שאלה 1">
+<div class="stage-head"><span class="badge">1</span><h3>מעקב וניתוח: הפעולה Mystery</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מעקב · מה מבצעת הפעולה · סיבוכיות של לולאה מקוננת</span>
+<p>לפניכם הפעולה <code>Mystery</code>, שמקבלת מחסנית של מספרים שלמים חיוביים:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Mystery</span></div>
+<pre><code class="cs">public static Stack&lt;int&gt; Mystery(Stack&lt;int&gt; s)
+{
+    Stack&lt;int&gt; res = new Stack&lt;int&gt;();
+    Stack&lt;int&gt; help = new Stack&lt;int&gt;();
+    while (!s.IsEmpty())
+    {
+        int x = s.Pop();
+        while (!help.IsEmpty() &amp;&amp; help.Top() &lt;= x)
+            help.Pop();
+        if (help.IsEmpty())
+            res.Push(-1);
+        else
+            res.Push(help.Top());
+        help.Push(x);
+    }
+    return res;
+}</code></pre></div>
+
+<p class="sub">א. נתונה המחסנית:</p>
+
+<div class="stackline">s: (top) 4, 2, 7, 3, 1, 5, 8, 6 (bottom)</div>
+
+<p>עקבו אחר הזימון <code>Mystery(s)</code>. כל שורה היא סבב אחד של הלולאה החיצונית. את <code>help</code> רשמו מהראש אל הבסיס.</p>
+<div class="check" data-key="s1-trace" data-noshow><div class="tbl"><table class="trace"><thead><tr><th><code>x</code></th><th>מספר הפעמים ש-<code>help.Pop()</code> בוצעה בסבב</th><th>הערך שנדחף ל-<code>res</code></th><th><code>help</code> בסוף הסבב</th></tr></thead><tbody>
+<tr><td class="given">4</td><td><input class="ans" data-answer="0"></td><td><input class="ans" data-answer="-1"></td><td><input class="ans" data-answer="4"></td></tr>
+<tr><td class="given">2</td><td><input class="ans" data-answer="0"></td><td><input class="ans" data-answer="4"></td><td><input class="ans" data-answer="2, 4"></td></tr>
+<tr><td class="given">7</td><td><input class="ans" data-answer="2"></td><td><input class="ans" data-answer="-1"></td><td><input class="ans" data-answer="7"></td></tr>
+<tr><td class="given">3</td><td><input class="ans" data-answer="0"></td><td><input class="ans" data-answer="7"></td><td><input class="ans" data-answer="3, 7"></td></tr>
+<tr><td class="given">1</td><td><input class="ans" data-answer="0"></td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="1, 3, 7"></td></tr>
+<tr><td class="given">5</td><td><input class="ans" data-answer="2"></td><td><input class="ans" data-answer="7"></td><td><input class="ans" data-answer="5, 7"></td></tr>
+<tr><td class="given">8</td><td><input class="ans" data-answer="2"></td><td><input class="ans" data-answer="-1"></td><td><input class="ans" data-answer="8"></td></tr>
+<tr><td class="given">6</td><td><input class="ans" data-answer="0"></td><td><input class="ans" data-answer="8"></td><td><input class="ans" data-answer="6, 8"></td></tr>
+</tbody></table></div>
+<p>המחסנית המוחזרת (מהראש אל הבסיס), ו-<code>s</code> בסיום:</p><ol class="out-lines"><li><span class="ln">res (top→)</span><input class="ans" data-answer="8, -1, 7, 3, 7, -1, 4, -1"></li><li><span class="ln">s</span><input class="ans" data-answer="-"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>הלולאה הפנימית מוציאה מ-<code>help</code> את כל האיברים <b>הקטנים או השווים</b> ל-<code>x</code>. אחרי הלולאה, הראש של <code>help</code> (אם יש) גדול מ-<code>x</code>. שימו לב שהאיבר הראשון שנדחף ל-<code>res</code> יהיה בסוף <b>בבסיס</b> שלה.</p>
+</div></details>
+
+<p class="sub">ב. מה מבצעת הפעולה באופן כללי? הסבירו מה מייצג כל איבר ב-<code>res</code>, ובאיזה סדר האיברים ב-<code>res</code> מתאימים לאיברים של <code>s</code>. מה מצב <code>s</code> בסיום?</p>
+
+<p class="sub">ג. ענו על שני הסעיפים:</p>
+
+<ol><li>תנו דוגמה למחסנית <code>s</code> עם 5 איברים שונים, שעבורה כל האיברים ב-<code>res</code> יהיו <code>-1</code>.</li><li>תנו דוגמה למחסנית <code>s</code> עם 5 איברים שונים, שעבורה רק איבר אחד ב-<code>res</code> יהיה <code>-1</code>.</li></ol>
+<p class="sub">ד. מהי סיבוכיות זמן הריצה של <code>Mystery</code> כתלות ב-<code>n</code>, מספר האיברים ב-<code>s</code>? נמקו ובחרו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות `Mystery`:", "a": ["`O(n)`", "`O(n²)`", "`O(n log n)`", "`O(1)`"], "c": 0, "h": "אל תספרו לפי מבנה הלולאות. ספרו כמה פעמים כל איבר יכול להיכנס ל-help, וכמה פעמים הוא יכול לצאת ממנה.", "ex": "יש אמנם לולאה בתוך לולאה, אבל כל איבר נדחף ל-help פעם אחת בדיוק, ולכן יכול לצאת ממנה לכל היותר פעם אחת. בכל הריצה יש לכל היותר n הוצאות מ-help, כלומר הלולאה הפנימית מבצעת לכל היותר n סבבים בסך הכול (לא בכל סבב חיצוני). O(n) + O(n) = O(n)."}]</script></div>
+
+</div>
+
+<div class="stage" id="s2" data-stage="2" data-title="מעקב: Secret" data-min="35" data-points="25" data-done="סיימתי את שאלה 2">
+<div class="stage-head"><span class="badge">2</span><h3>מעקב וניתוח: הפעולה Secret</h3><span class="time">כ-35 דקות</span></div>
+<span class="principle">מעקב · מה מבצעת הפעולה · זימון בלולאה · סיבוכיות</span>
+<p>לפניכם הפעולה <code>Secret</code>, שמקבלת מחסנית של מספרים שלמים ומספר שלם <code>k ≥ 0</code>:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Secret</span></div>
+<pre><code class="cs">public static void Secret(Stack&lt;int&gt; s, int k)
+{
+    Stack&lt;int&gt; a = new Stack&lt;int&gt;();
+    Stack&lt;int&gt; b = new Stack&lt;int&gt;();
+    for (int i = 0; i &lt; k &amp;&amp; !s.IsEmpty(); i++)     // loop 1
+        a.Push(s.Pop());
+    while (!s.IsEmpty())                           // loop 2
+        b.Push(s.Pop());
+    while (!a.IsEmpty())                           // loop 3
+        s.Push(a.Pop());
+    while (!b.IsEmpty())                           // loop 4
+        s.Push(b.Pop());
+}</code></pre></div>
+
+<p class="sub">א. נתונה המחסנית <code>s = (top) 9, 4, 7, 2, 5 (bottom)</code>. עקבו אחר הזימון <code>Secret(s, 3)</code> ורשמו את מצב המחסניות אחרי כל לולאה, מהראש אל הבסיס (מחסנית ריקה: <code>-</code>):</p>
+
+<div class="check" data-key="s2-trace" data-noshow><ol class="out-lines"><li><span class="ln">a  after 1</span><input class="ans" data-answer="7, 4, 9"></li><li><span class="ln">s  after 1</span><input class="ans" data-answer="2, 5"></li><li><span class="ln">b  after 2</span><input class="ans" data-answer="5, 2"></li><li><span class="ln">s  after 3</span><input class="ans" data-answer="9, 4, 7"></li><li><span class="ln">s  after 4</span><input class="ans" data-answer="2, 5, 9, 4, 7"></li></ol></div>
+
+<p class="sub">ב. נסמן ב-<code>n</code> את מספר האיברים ב-<code>s</code>. מה מבצעת הפעולה <code>Secret(s, k)</code> עבור <code>0 &lt; k &lt; n</code>?</p>
+
+<div class="quiz"><script type="application/json">[{"q": "עבור מחסנית עם 5 איברים, לאילו ערכים של `k` המחסנית לא משתנה?", "a": ["רק `k = 0`", "רק `k = 5`", "`k = 0` וגם כל `k ≥ 5`", "אין ערך כזה"], "c": 2, "h": "עקבו בעזרת המחסנית מסעיף א עבור k = 0 ועבור k = 7. מה ב-a ומה ב-b?", "ex": "k = 0: לולאה 1 לא מוציאה כלום, b מקבלת הכול הפוך, ולולאה 4 מחזירה את הסדר. k ≥ 5: כל האיברים עוברים ל-a (הלולאה נעצרת כש-s מתרוקנת) וחוזרים ממנה באותו הסדר, ו-b ריקה. בשני המקרים s לא משתנה."}]</script></div>
+
+<p class="sub">ג. נתונה המחסנית <code>s = (top) 1, 2, 3, 4, 5 (bottom)</code>. מה יהיה תוכן <code>s</code> אחרי כל סבב של הלולאה הבאה?</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Main</span></div>
+<pre><code class="cs">for (int i = 1; i &lt;= 3; i++)
+    Secret(s, i);</code></pre></div>
+
+<div class="check" data-key="s2-loop" data-noshow><ol class="out-lines"><li><span class="ln">i = 1</span><input class="ans" data-answer="2, 3, 4, 5, 1"></li><li><span class="ln">i = 2</span><input class="ans" data-answer="4, 5, 1, 2, 3"></li><li><span class="ln">i = 3</span><input class="ans" data-answer="2, 3, 4, 5, 1"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>שימו לב שכל זימון פועל על המחסנית <b>שהשתנתה</b> בזימון הקודם. אחרי שהבנתם מה <code>Secret</code> עושה (סעיף ב), אפשר לחשב בלי לעקוב אחר כל הלולאות.</p>
+</div></details>
+
+<p class="sub">ד. בחרו ונמקו, כתלות ב-<code>n</code>:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "סיבוכיות זימון אחד `Secret(s, k)`:", "a": ["`O(k)`", "`O(n)`", "`O(n · k)`", "`O(n - k)`"], "c": 1, "h": "כמה פעמים בסך הכול כל איבר זז בין מחסניות?", "ex": "כל איבר יוצא מ-s פעם אחת (ל-a או ל-b) וחוזר אליה פעם אחת. 2n פעולות, ללא תלות ב-k. O(n)."}, {"q": "סיבוכיות הלולאה `for (int i = 1; i <= n; i++) Secret(s, i);`:", "a": ["`O(n)`", "`O(n²)`", "`O(n³)`", "`O(n log n)`"], "c": 1, "h": "n זימונים. כמה עולה כל אחד?", "ex": "n זימונים, וכל זימון O(n) (גודל המחסנית לא משתנה). n·O(n) = O(n²)."}]</script></div>
+
+</div>
+
+<div class="stage" id="s3" data-stage="3" data-title="צמצום זוגות" data-min="35" data-points="25" data-done="סיימתי את שאלה 3">
+<div class="stage-head"><span class="badge">3</span><h3>כתיבת פעולות: צמצום זוגות</h3><span class="time">כ-35 דקות</span></div>
+<span class="principle">כתיבת קוד · מעבר אחד · העתקה · סיבוכיות</span>
+<p><b>צמצום</b> של מחסנית: כל עוד יש בה שני איברים <b>סמוכים ושווים</b>, מוחקים את שניהם. ממשיכים עד שאין יותר זוג כזה. שאר האיברים נשארים באותו הסדר. למשל:</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>(top) 1, 2, 2, 1, 3, 4, 4 (bottom)
+   remove 2, 2   -&gt;   1, 1, 3, 4, 4
+   remove 1, 1   -&gt;   3, 4, 4
+   remove 4, 4   -&gt;   3
+result: (top) 3 (bottom)</pre></div>
+
+<p class="sub">א. לפני שאתם כותבים קוד: מה תהיה המחסנית אחרי צמצום? רשמו מהראש אל הבסיס (מחסנית ריקה: <code>-</code>).</p>
+
+<div class="check" data-key="s3-predict" data-noshow><ol class="out-lines"><li><span class="ln">3,1,4,4,1,5,5,3,2</span><input class="ans" data-answer="2"></li><li><span class="ln">6, 6, 6</span><input class="ans" data-answer="6"></li><li><span class="ln">2, 7, 7, 2, 9, 9</span><input class="ans" data-answer="-"></li></ol></div>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static void Reduce(Stack&lt;int&gt; s)</code></pre></div>
+
+<p>הפעולה מצמצמת את <code>s</code>. <b>הפעולה צריכה להיות ביעילות <code>O(n)</code></b>, ומותר להשתמש במחסנית עזר אחת.</p>
+<details><summary>רמז 1</summary><div class="inner">
+<p>מעבירים את האיברים אחד-אחד ממחסנית <code>s</code> למחסנית עזר. לפני שמכניסים איבר, בודקים: האם הוא שווה לראש מחסנית העזר? אם כן, הם זוג, ושניהם נעלמים. שימו לב: מחיקה יכולה "לחשוף" זוג חדש, ומחסנית העזר מטפלת בזה מעצמה.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">Stack&lt;int&gt; temp = new Stack&lt;int&gt;();
+while (!s.IsEmpty())
+{
+    int x = s.Pop();
+    // TODO: x equals the top of temp?  pop temp.   otherwise: push x to temp
+}
+// TODO: move temp back to s (in which order will it be?)</code></pre></div>
+
+</div></details>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool CanVanish(Stack&lt;int&gt; s)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם צמצום של <code>s</code> ישאיר מחסנית ריקה. בסיום, <code>s</code> צריכה להיות כמו בהתחלה. <b>חובה להשתמש בפעולה מסעיף ב.</b></p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>(top) 2, 7, 7, 2, 9, 9 (bottom)   true
+(top) 2, 7, 2, 7 (bottom)         false</pre></div>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "תלמיד כתב את הצמצום כך: עובר על המחסנית ומוחק את הזוג הסמוך הראשון שמצא, וחוזר על המעבר עד שאין זוג. סיבוכיות הפתרון שלו במקרה הגרוע:", "a": ["`O(n)`", "`O(n²)`", "`O(n log n)`", "`O(2ⁿ)`"], "c": 1, "h": "כמה מעברים יכולים להיות, ומה עולה כל מעבר?", "ex": "כל מעבר מוחק זוג אחד ועולה O(n). במחסנית כמו 1, 2, 3, 3, 2, 1 יש n/2 מעברים. n/2 · O(n) = O(n²)."}, {"q": "סיבוכיות `CanVanish` שכתבתם:", "a": ["`O(1)`", "`O(n)`", "`O(n²)`", "תלוי בכמה זוגות נמחקים"], "c": 1, "h": "העתקה של s, ואחריה Reduce אחת.", "ex": "העתקה (שתי לולאות על n איברים) ועוד Reduce ב-O(n). O(n)."}]</script></div>
+
+</div>
+
+<div class="stage" id="s4" data-stage="4" data-title="מחסנית עם מינימום" data-min="40" data-points="25" data-done="סיימתי את שאלה 4">
+<div class="stage-head"><span class="badge">4</span><h3>מחלקה: מחסנית עם מינימום</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מחלקה עם מחסניות · מעקב · באג גבולי · סיבוכיות</span>
+<p>רוצים מחלקה <code>MinStack</code> שמתנהגת כמו מחסנית של מספרים שלמים, ויש לה גם פעולה <code>GetMin</code> שמחזירה את הערך הקטן ביותר שבה. <b>כל הפעולות צריכות להיות ביעילות <code>O(1)</code>.</b></p>
+<p>הרעיון: למחלקה שתי תכונות. <code>data</code> מחזיקה את כל האיברים. <code>mins</code> מחזיקה "היסטוריה של מינימומים": הראש שלה הוא תמיד הערך הקטן ביותר ב-<code>data</code>. בכל <code>Push</code> נבדק אם הערך החדש קטן <b>או שווה</b> לראש <code>mins</code>, ובכל <code>Pop</code> נבדק אם הערך שיצא שווה לראש <code>mins</code>.</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">MinStack</span></div>
+<pre><code class="cs">public class MinStack
+{
+    private Stack&lt;int&gt; data;
+    private Stack&lt;int&gt; mins;
+    ...
+}</code></pre></div>
+
+<p class="sub">א. ממשו את המחלקה: פעולה בונה, <code>void Push(int x)</code>, <code>int Pop()</code>, <code>int Top()</code>, <code>bool IsEmpty()</code> ו-<code>int GetMin()</code>. הניחו ש-<code>Pop</code>, <code>Top</code> ו-<code>GetMin</code> לא נקראות על מחסנית ריקה.</p>
+
+<details><summary>רמז 1</summary><div class="inner">
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">שלד</span></div>
+<pre><code class="cs">public void Push(int x)
+{
+    data.Push(x);
+    // TODO: push x to mins only if mins is empty or x &lt;= mins.Top()
+}
+
+public int Pop()
+{
+    int x = data.Pop();
+    // TODO: if x is the current minimum, it leaves mins too
+    return x;
+}</code></pre></div>
+
+</div></details>
+
+<p class="sub">ב. נתונה סדרת הפעולות הבאה על מחסנית חדשה. רשמו את הערך שמחזירה <code>GetMin()</code> ואת תוכן <code>mins</code> (מהראש אל הבסיס) אחרי כל שורה.</p>
+
+<div class="check" data-key="s4-trace" data-noshow><div class="tbl"><table class="trace"><thead><tr><th>פעולות</th><th><code>GetMin()</code></th><th><code>mins</code></th></tr></thead><tbody>
+<tr><td class="given">Push(5); Push(8); Push(3);</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="3, 5"></td></tr>
+<tr><td class="given">Push(3); Push(7);</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="3, 3, 5"></td></tr>
+<tr><td class="given">Pop(); Pop();</td><td><input class="ans" data-answer="3"></td><td><input class="ans" data-answer="3, 5"></td></tr>
+<tr><td class="given">Pop();</td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="5"></td></tr>
+<tr><td class="given">Push(1);</td><td><input class="ans" data-answer="1"></td><td><input class="ans" data-answer="1, 5"></td></tr>
+<tr><td class="given">Pop(); Pop();</td><td><input class="ans" data-answer="5"></td><td><input class="ans" data-answer="5"></td></tr>
+</tbody></table></div>
+</div>
+
+<p class="sub">ג. תלמיד כתב ב-<code>Push</code> את התנאי <code>x &lt; mins.Top()</code> במקום <code>x &lt;= mins.Top()</code>. כתבו סדרה של שלוש פעולות בלבד על מחסנית חדשה, שאחריה הזימון <code>GetMin()</code> ייכשל בגרסה שלו, אף ש-<code>data</code> אינה ריקה. הסבירו.</p>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>מה קורה כשהמינימום נכנס פעמיים, ואחד מהם יוצא?</p>
+</div></details>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "כמה איברים יכולים להיות ב-`mins` במקרה הגרוע, אחרי n פעולות `Push`?", "a": ["תמיד 1", "לכל היותר 2", "n", "n/2"], "c": 2, "h": "באיזה סדר צריך להכניס את האיברים כדי שכל אחד מהם ייכנס גם ל-mins?", "ex": "אם מכניסים בסדר יורד (למשל 9, 8, 7, ...), כל איבר קטן מהמינימום הקודם ונכנס גם ל-mins. לכן mins יכולה להגיע ל-n איברים: הזיכרון הנוסף הוא O(n)."}, {"q": "למה לא מספיק לשמור את המינימום במשתנה `int min` אחד?", "a": ["כי int לא יכול להחזיק מספר שלילי", "כי אחרי Pop של המינימום אין דרך לדעת מה המינימום החדש בלי לעבור על כל data", "כי משתנה לא יכול להיות private", "מספיק משתנה אחד"], "c": 1, "h": "נניח שהמינימום יצא. מה המינימום עכשיו?", "ex": "משתנה אחד זוכר רק את המינימום הנוכחי. כשהוא יוצא, כדי למצוא את הבא צריך לעבור על כל data, וזה O(n). mins שומרת את כל המינימומים הקודמים, כך שהבא תמיד בראש."}]</script></div>
+
+</div>
+
+<div class="stage" id="s5" data-stage="5" data-title="ערימת ארגזים" data-min="40" data-points="25" data-done="סיימתי את שאלה 5">
+<div class="stage-head"><span class="badge">5</span><h3>מחסנית של עצמים: ערימת ארגזים</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מחסנית של עצמים · הכנסה במקום · מעבר מלמטה · סיבוכיות</span>
+<p>במחסן מערימים ארגזים זה על זה. הערימה נשמרת במחסנית <code>Stack&lt;Box&gt;</code>. המחלקה <code>Box</code> נתונה:</p>
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Box (נתונה)</span></div>
+<pre><code class="cs">public class Box
+{
+    private string label;
+    private int weight;
+
+    public Box(string label, int weight) { ... }
+    public string GetLabel() { ... }
+    public int GetWeight() { ... }
+}</code></pre></div>
+
+<p>ערימה <b>יציבה</b> היא ערימה שבה כל ארגז שוקל <b>פחות או שווה</b> לארגז שנמצא ישירות מתחתיו. בדוגמאות <code>A:2</code> הוא ארגז A ששוקל 2.</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool IsStable(Stack&lt;Box&gt; s)</code></pre></div>
+
+<p>הפעולה מחזירה <code>true</code> אם הערימה יציבה. בסיום, <code>s</code> צריכה להיות כמו בהתחלה.</p>
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int AddBox(Stack&lt;Box&gt; s, Box b)</code></pre></div>
+
+<p>הערימה <code>s</code> יציבה. הפעולה מכניסה את <code>b</code> כך שהערימה תישאר יציבה: מרימים את הארגזים <b>הקלים מ-<code>b</code></b> שבראש הערימה, מניחים את <code>b</code>, ומחזירים את הארגזים שהורמו באותו הסדר. ארגז <code>b</code> יונח <b>מעל</b> ארגזים ששוקלים בדיוק כמוהו. הפעולה מחזירה את מספר הארגזים שהורמו.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>s:           (top) A:2, B:5, C:5, D:9 (bottom)
+add E:6  -&gt;  (top) A:2, B:5, C:5, E:6, D:9 (bottom)          returns 3
+add F:5  -&gt;  (top) A:2, F:5, B:5, C:5, E:6, D:9 (bottom)     returns 1
+add G:1  -&gt;  (top) G:1, A:2, F:5, B:5, C:5, E:6, D:9 (bottom) returns 0</pre></div>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int CountUnsafe(Stack&lt;Box&gt; s)</code></pre></div>
+
+<p>ארגז הוא <b>לא בטוח</b> אם יש <b>מתחתיו</b>, במקום כלשהו בערימה (לא רק ישירות מתחתיו), ארגז קל ממנו. הפעולה מחזירה את מספר הארגזים הלא בטוחים. בסיום, <code>s</code> צריכה להיות כמו בהתחלה. <b>הפעולה צריכה להיות ביעילות <code>O(n)</code>.</b></p>
+<p>לפני שאתם כותבים: עבור הערימה <code>(top) A:4, B:7, C:3, D:6, E:8, F:5 (bottom)</code>, אילו ארגזים לא בטוחים? רשמו את האותיות מהראש אל הבסיס, ואת הערך שהפעולה תחזיר.</p>
+<div class="check" data-key="s5-unsafe" data-noshow><ol class="out-lines"><li><span class="ln">unsafe</span><input class="ans" data-answer="A, B, D, E"></li><li><span class="ln">returns</span><input class="ans" data-answer="4"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>ארגז לא בטוח אם הוא כבד מהארגז <b>הקל ביותר שמתחתיו</b>. לכן כדאי לעבור על הערימה <b>מלמטה למעלה</b>: מעבירים את כולה למחסנית עזר (עכשיו הבסיס בראש), ואז מחזירים ארגז-ארגז ל-<code>s</code> ובדרך זוכרים את המשקל הקטן ביותר שראינו עד עכשיו.</p>
+</div></details>
+
+<p class="sub">ד. נסמן ב-<code>n</code> את מספר הארגזים. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "תלמיד פתר את סעיף ג כך: לכל ארגז הוא עבר על כל הארגזים שמתחתיו. סיבוכיות הפתרון שלו:", "a": ["`O(n)`", "`O(n²)`", "`O(n log n)`", "`O(1)`"], "c": 1, "h": "לארגז העליון יש n-1 ארגזים מתחתיו, לבא אחריו n-2, ...", "ex": "(n-1) + (n-2) + ... + 1 = n(n-1)/2, כלומר O(n²). הפתרון שזוכר את המינימום מלמטה עובר על כל ארגז פעמיים בלבד: O(n)."}, {"q": "סיבוכיות `AddBox` במקרה הגרוע:", "a": ["`O(1)`", "`O(n)`", "`O(n²)`", "`O(log n)`"], "c": 1, "h": "מתי צריך להרים את כל הערימה?", "ex": "כש-b כבד מכל הארגזים, מרימים את כל n הארגזים ומחזירים אותם: O(n). במקרה הטוב (b קל מהעליון) O(1)."}]</script></div>
+
+</div>
+
+<div class="stage" id="s6" data-stage="6" data-title="סכומים בחלון" data-min="40" data-points="25" data-done="סיימתי את שאלה 6">
+<div class="stage-head"><span class="badge">6</span><h3>כתיבת פעולות: סכומים בחלון</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מחסנית ותור · חלון זז · לשמור על המחסנית · סיבוכיות</span>
+<p><b>חלון</b> באורך <code>k</code> הוא קטע של <code>k</code> איברים רצופים במחסנית. במחסנית עם <code>n</code> איברים יש <code>n - k + 1</code> חלונות (אם <code>k ≤ n</code>).</p>
+<p class="sub">א. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static Stack&lt;int&gt; WindowSums(Stack&lt;int&gt; s, int k)</code></pre></div>
+
+<p>הפעולה מחזירה מחסנית חדשה עם הסכום של כל חלון באורך <code>k</code>, באותו הסדר: בראש המחסנית המוחזרת נמצא הסכום של החלון העליון. אם <code>k &gt; n</code>, תוחזר מחסנית ריקה. הניחו ש-<code>k ≥ 1</code>. בסיום, <code>s</code> צריכה להיות כמו בהתחלה. <b>הפעולה צריכה להיות ביעילות <code>O(n)</code>, ללא תלות ב-<code>k</code>.</b> מותר להשתמש במחסניות עזר ובתור עזר.</p>
+<div class="code console"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">דוגמה</span></div>
+<pre>s = (top) 2, 5, 1, 3, 4, 6 (bottom)
+k = 3   returns (top) 8, 9, 8, 13 (bottom)       2+5+1, 5+1+3, 1+3+4, 3+4+6
+k = 6   returns (top) 21 (bottom)
+k = 7   returns (empty)</pre></div>
+
+<p>לפני שאתם כותבים: מה תחזיר הפעולה עבור אותה <code>s</code> ו-<code>k = 2</code>? (מהראש אל הבסיס)</p>
+<div class="check" data-key="s6-k2" data-noshow><ol class="out-lines"><li><span class="ln">k = 2</span><input class="ans" data-answer="7, 6, 4, 7, 10"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>לא מחשבים כל חלון מחדש. מחזיקים את הסכום של החלון הנוכחי. כשהחלון זז מקום אחד, נכנס איבר חדש (מוסיפים אותו) ויוצא האיבר <b>הכי ישן</b> בחלון (מחסירים אותו). מי זוכר מי הכי ישן? תור: מה שנכנס ראשון יוצא ראשון.</p>
+</div></details>
+
+<details><summary>רמז 2</summary><div class="inner">
+<p>הסכומים נוצרים מהחלון העליון למטה. אם דוחפים אותם ישר למחסנית התוצאה, העליון יהיה בבסיס. דחפו אותם למחסנית ביניים והפכו בסוף.</p>
+</div></details>
+
+<p class="sub">ב. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static int MaxWindow(Stack&lt;int&gt; s, int k)</code></pre></div>
+
+<p>הפעולה מחזירה את הסכום הגדול ביותר של חלון באורך <code>k</code>. הניחו ש-<code>1 ≤ k ≤ n</code>. בסיום, <code>s</code> כמו בהתחלה. <b>חובה להשתמש בפעולה מסעיף א.</b> בדוגמה, עבור <code>k = 3</code> יוחזר 13.</p>
+<p class="sub">ג. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "פתרון שמחשב כל חלון מחדש (מוציא k איברים, סוכם ומחזיר) עולה `O((n - k + 1) · k)`. מתי זה הכי גרוע?", "a": ["כש-`k = 1`", "כש-`k = n`", "כש-`k` בערך `n/2`, ואז `O(n²)`", "זה תמיד `O(n)`"], "c": 2, "h": "הציבו k = 1, k = n ו-k = n/2 בביטוי.", "ex": "k = 1: n חלונות של איבר אחד, O(n). k = n: חלון אחד באורך n, O(n). k = n/2: בערך n/2 חלונות, כל אחד n/2 איברים: n²/4, כלומר O(n²). לכן חשוב שהפתרון יהיה O(n) ללא תלות ב-k."}]</script></div>
+
+</div>
+
+<div class="stage" id="s7" data-stage="7" data-title="מסילה צדדית" data-min="40" data-points="25" data-done="סיימתי את שאלה 7">
+<div class="stage-head"><span class="badge">7</span><h3>מחסנית ותור: מסילה צדדית</h3><span class="time">כ-40 דקות</span></div>
+<span class="principle">מחסנית ותור · סימולציה · דוגמה נגדית · סיבוכיות</span>
+<p>קרונות ממוספרים מגיעים לתחנה בתור <code>input</code> (הראשון בתור מגיע ראשון). בתחנה יש <b>מסילה צדדית</b> שעובדת כמו מחסנית. מותרות רק שתי פעולות:</p>
+<ul><li><b>P</b>: הקרון הבא מ-<code>input</code> נכנס למסילה הצדדית (Push).</li><li><b>X</b>: הקרון העליון במסילה הצדדית יוצא מהתחנה (Pop). הקרונות יוצאים לפי הסדר שבו בוצעו פעולות X.</li></ul>
+<p>כל קרון חייב לעבור דרך המסילה הצדדית. השאלה: האם אפשר לקבל סדר יציאה מסוים?</p>
+<p class="sub">א. הקרונות מגיעים בסדר <code>1, 2, 3, 4, 5</code>, ורוצים שייצאו בסדר <code>3, 2, 5, 4, 1</code>. רשמו את סדרת הפעולות (למשל <code>P P X ...</code>):</p>
+
+<div class="check" data-key="s7-ops" data-noshow><ol class="out-lines"><li><span class="ln">ops</span><input class="ans" data-answer="P P P X X P P X X X|PPPXXPPXXX"></li></ol></div>
+
+<p class="sub">ב. הקרונות מגיעים בסדר <code>1, 2, 3</code>. הסבירו למה <b>אי אפשר</b> לקבל את סדר היציאה <code>3, 1, 2</code>.</p>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>כדי ש-3 ייצא ראשון, איפה חייבים להיות 1 ו-2 ברגע שהוא יוצא, ובאיזה סדר?</p>
+</div></details>
+
+<p class="sub">ג. כתבו פעולה חיצונית שכותרתה:</p>
+
+<div class="code"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">כותרת</span></div>
+<pre><code class="cs">public static bool CanProduce(Queue&lt;int&gt; input, Queue&lt;int&gt; output)</code></pre></div>
+
+<p><code>input</code> מכיל את הקרונות בסדר ההגעה ו-<code>output</code> את סדר היציאה הרצוי (אותם מספרים, כל מספר פעם אחת). הפעולה מחזירה <code>true</code> אם אפשר לקבל את סדר היציאה בעזרת מסילה צדדית אחת. מותר שהתורים יתרוקנו. <b>הפעולה צריכה להיות ביעילות <code>O(n)</code>.</b></p>
+<p>מה תחזיר הפעולה כש-<code>input = 1, 2, 3, 4, 5</code>?</p>
+<div class="check" data-key="s7-can" data-noshow><ol class="out-lines"><li><span class="ln">3,2,5,4,1</span><input class="ans" data-answer="true|אמת"></li><li><span class="ln">2,4,3,5,1</span><input class="ans" data-answer="true|אמת"></li><li><span class="ln">4,2,3,1,5</span><input class="ans" data-answer="false|שקר"></li></ol></div>
+
+<details><summary>רמז 1</summary><div class="inner">
+<p>עוברים על <code>output</code> לפי הסדר. לכל קרון רצוי: כל עוד הוא לא בראש המסילה הצדדית ויש עוד קרונות ב-<code>input</code>, מכניסים קרון נוסף למסילה. אחר כך: אם הוא בראש המסילה, הוא יוצא. אחרת, הוא "קבור" מתחת לקרונות אחרים, והתשובה <code>false</code>.</p>
+</div></details>
+
+<p class="sub">ד. בחרו ונמקו:</p>
+
+<div class="quiz"><script type="application/json">[{"q": "הקרונות מגיעים בסדר `1, 2, 3`. כמה מתוך 6 סדרי היציאה האפשריים אפשר לקבל?", "a": ["3", "4", "5", "6"], "c": 2, "h": "בדקו כל אחד מ-6 הסידורים. כמה מהם נתקעים כמו 3, 1, 2?", "ex": "כל הסידורים אפשריים חוץ מ-3, 1, 2: אחרי ש-3 יוצא, 2 נמצא מעל 1 במסילה, ולכן 1 לא יכול לצאת לפני 2. 5 סידורים."}, {"q": "סיבוכיות `CanProduce` כתלות במספר הקרונות `n`:", "a": ["`O(n)`", "`O(n²)`", "`O(n log n)`", "`O(1)`"], "c": 0, "h": "כמה פעמים כל קרון נכנס למסילה הצדדית, וכמה פעמים הוא יוצא ממנה?", "ex": "יש לולאה בתוך לולאה, אבל כל קרון נכנס למסילה פעם אחת לכל היותר ויוצא ממנה פעם אחת לכל היותר. סך כל הסבבים של הלולאה הפנימית בכל הריצה הוא לכל היותר n. O(n)."}]</script></div>
+
+</div>
+
+</section>
+<div class="start-box"><h3>סיימתם את מה שבחרתם?</h3><p>בחלק 3 יש 7 שאלות על מחלקות ועצמים: כתיבת מחלקה, מערך של עצמים, עצם מורכב ובנאי מעתיק. <a href="part-3.html">לחלק 3: מחלקות ועצמים</a>. השאלות על התור נמצאות ב<a href="part-1.html">חלק 1</a>.</p></div>
+
+<nav class="part-nav" aria-label="חלקי המטלה"></nav>
+</main>
+<aside class="ticket-col"></aside>
+</div>
+
+<footer>מבני נתונים: תרגול למבחן, תור, מחסנית ומחלקות | מדעי המחשב</footer>
+<script src="../assets/assignment.js"></script>
+</body>
+</html>

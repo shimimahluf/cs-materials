@@ -58,7 +58,8 @@
   var TY = ("MenuItem Dish Drink Dessert Order Table Billing List Console Program MainWindow Window MessageBox " +
             "RoutedEventArgs SelectionChangedEventArgs InvalidCastException NullReferenceException Math " +
             "Side IDiscountable IComparable InvalidOperationException Stack Queue Cafe Node Stop BusLine " +
-            "Job Product Student Classroom Time Train Counter Guest Room Hotel Song").split(" ");
+            "Job Product Student Classroom Time Train Counter Guest Room Hotel Song " +
+            "Patient Box MinStack Token Fraction Person Elevator Player Team League Sale Score Leaderboard Ingredient Recipe Cookbook").split(" ");
   function highlightCs(src) {
     var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|([A-Za-z_][A-Za-z0-9_]*)/g;
     var out = "", last = 0, m;

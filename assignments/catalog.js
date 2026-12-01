@@ -5,6 +5,18 @@
      parts    = one entry per part page; stages = number of stages on that page */
 window.CATALOG = [
   {
+    id: "exam-queue-stack-classes",
+    title: "תרגול למבחן: תור, מחסנית ומחלקות",
+    course: "מבני נתונים",
+    blurb: "מאגר שני של שאלות בסגנון הבגרות (899271): 7 שאלות על תור, 7 על מחסנית ו-7 על מחלקות ועצמים. מעקב, \"מה מבצעת הפעולה\", כתיבת פעולות, תור ומחסנית של עצמים, בנאי מעתיק וסיבוכיות. בכל שאלה רמזים ובדיקה בדף; הפתרונות אצל המורה.",
+    tags: ["תרגול למבחן", "תור", "מחסנית", "מעקב", "סיבוכיות", "מערך של עצמים", "עצם מורכב", "Unit4.CollectionsLib"],
+    parts: [
+      { title: "תור", href: "exam-queue-stack-classes/part-1.html", min: 290, stages: 7 },
+      { title: "מחסנית", href: "exam-queue-stack-classes/part-2.html", min: 270, stages: 7 },
+      { title: "מחלקות ועצמים", href: "exam-queue-stack-classes/part-3.html", min: 290, stages: 7 }
+    ]
+  },
+  {
     id: "exam-stack-classes",
     title: "תרגול למבחן: מחסנית ומחלקות",
     course: "מבני נתונים",
