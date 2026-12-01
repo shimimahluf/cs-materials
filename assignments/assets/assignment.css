@@ -305,3 +305,5 @@ a.qcard.done::after{content:"✓ בוצע";position:absolute;left:12px;bottom:10
 .sol-q .stage-head h3{margin:0;flex:1 1 auto}
 .sol-q:target{animation:flash 1.6s ease-out 1}
 a.qcard .chip.lvl{background:#FEF3E2;color:#92400E;font-weight:bold;letter-spacing:1px}
+/* phones: given stack/queue lines wrap instead of hiding their end */
+@media (max-width:520px){.stackline{font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 10px}}
